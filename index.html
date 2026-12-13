@@ -132,7 +132,10 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 
 </style>
-</head>
+<style>
+.feature{grid-column:1/-1}.feature p{max-width:720px;min-height:0}.card p,.hero p.lead{font-size:16px;line-height:1.6}.card .links{font-size:13px}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:26px;color:#c3cdce;font-size:15px;line-height:1.65}.flow b{display:block;color:var(--accent);font:13px var(--mono);margin-bottom:10px}.career{border-top:1px solid var(--line);margin-top:42px;padding-top:28px}.career p{max-width:750px;color:var(--dim);margin-top:12px;line-height:1.65}
+@media(max-width:720px){.flow{grid-template-columns:1fr;gap:16px}.hero h1 .intro{font-size:18px;letter-spacing:0}.tag{white-space:normal}.projects-grid{grid-template-columns:minmax(0,1fr)}}
+</style></head>
 <body>
 <canvas id="circuit-background" aria-hidden="true"></canvas>
 <div class="page-progress" aria-hidden="true"></div>
@@ -146,7 +149,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-    <a class="cta resume-link" href="Youssef_Amarir_Resume_BW.pdf?v=20261027-2" target="_blank" rel="noopener">Resume ↓</a>
+    <a class="cta resume-link" href="Youssef_Amarir_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
     <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
     </div>
   </div>
@@ -155,11 +158,11 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 <header class="hero" id="top">
   <div class="hero-copy">
   <div class="tag"><span class="dot"></span>Open to embedded &amp; firmware roles · will relocate</div>
-  <h1><span class="intro">Hi, I'm Youssef.</span>I build<br><span class="grad">embedded systems</span>.</h1>
-  <p class="lead">Computer Engineer, UCF (Dec 2026). I write C/C++ firmware and design the hardware it runs on.</p>
+  <h1><span class="intro">UCF · M.S. student</span>I build<br><span class="grad">embedded systems</span>.</h1>
+  <p class="lead">I’m Youssef Amarir, a computer engineer in Orlando. I write C/C++ firmware, design custom PCBs and test them on the bench.</p>
   <div class="btns">
     <a class="btn primary" href="#projects">View my work</a>
-    <a class="btn ghost resume-link" href="Youssef_Amarir_Resume_BW.pdf?v=20261027-2" target="_blank" rel="noopener">Resume</a>
+    <a class="btn ghost resume-link" href="Youssef_Amarir_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     <a class="btn ghost" href="https://github.com/youssefamarir" target="_blank" rel="noopener">GitHub</a>
   </div>
   </div>
@@ -172,7 +175,28 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
   <h2 class="sec">Projects</h2></div><span class="section-index" aria-hidden="true">01 / PROJECTS</span></div>
   <div class="projects-grid">
 
-    <article class="card" id="rv32i-core">
+    <article class="card feature" id="sentry"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><path class="art-base" d="M8 56h105M8 19h105"/><rect x="12" y="28" width="20" height="20" rx="3"/><path d="M17 34h10m-10 5h6"/><path class="art-base" d="M32 38h12l8-14 9 29 11-39 10 33 7-9h22"/><path class="signal slow" d="M32 38h12l8-14 9 29 11-39 10 33 7-9h22"/><circle class="led" cx="105" cy="19" r="2"/></svg></div>
+      <div class="top"><h3>SENTRY · Network room monitor</h3><span class="yr">2026</span></div>
+      <p>I designed and prototyped the hardware and wrote all the firmware and software for my personal build. A technician can see which network closet is heating up and trace the sensor to its switch port.</p>
+  <figure style="margin:0 0 24px"><a href="overview.png"><img loading="lazy" style="width:100%;border-radius:8px" src="overview.png" alt="SENTRY web dashboard with six sensor and connectivity cards"></a><figcaption style="color:var(--dim);font-size:14px">Web dashboard · Sample data · <a style="color:var(--accent)" href="network.png">View network screen →</a></figcaption></figure><div class="flow"><div><b>01 / Sense</b>BME688 → ESP32-S3 over I2C. The touchscreen shows live readings.</div><div><b>02 / Identify</b>LLDP and CDP identify the switch and port. MQTT carries readings to the hub.</div><div><b>03 / Review</b>A Raspberry Pi stores readings in SQLite and serves a Flask dashboard.</div></div>
+      <div class="links"><a href="https://github.com/youssefamarir/sentry-prototype" target="_blank" rel="noopener">Explore SENTRY on GitHub →</a></div>
+    </article>
+<article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><rect x="5" y="23" width="29" height="29" rx="3"/><rect x="87" y="23" width="29" height="29" rx="3"/><path class="art-base" d="M34 31h53M34 45h53"/><path class="signal" d="M34 31h53M87 45H34"/><path d="M13 33h13m-13 8h8M94 33h14m-14 8h9"/><circle class="led" cx="60" cy="31" r="2"/></svg></div>
+      <div class="top"><h3>STM32 CAN Control</h3><span class="yr">2026</span></div>
+      <p>Two STM32G474 boards exchange motor commands over CAN. I tested the timeout on hardware to verify that the motor stops when commands drop out.</p>
+      <div class="links"><span class="soon">Embedded C · FreeRTOS · ADC · PWM</span></div>
+    </article>
+<article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><rect x="14" y="25" width="42" height="26" rx="4"/><circle cx="26" cy="38" r="7"/><circle cx="44" cy="38" r="7"/><circle class="art-base" cx="26" cy="38" r="3"/><circle class="art-base" cx="44" cy="38" r="3"/><path class="radar" d="M68 26a17 17 0 010 24"/><path class="radar delayed" d="M82 18a29 29 0 010 40"/><path class="art-base" d="M108 14v48M23 55v7h24v-7"/></svg></div>
+      <div class="top"><h3>MSP430 Range Finder</h3><span class="yr">2025</span></div>
+      <p>I timed ultrasonic echoes to measure distance with 1.7 mm resolution, then tested my 3.3 V and 5 V boost converter boards under load.</p>
+      <div class="links"><a href="https://github.com/youssefamarir/msp430-range-finder" target="_blank" rel="noopener">Power tests &amp; source →</a></div>
+    </article>
+<article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><path class="art-base" d="M15 38h30m30 0h32M60 23V9m0 44v14M29 38V15h15m47 23V15H76M29 38v24h15m47-24v24H76"/><rect x="45" y="23" width="30" height="30" rx="4"/><path d="M52 33h16m-16 6h16m-12 7h8"/><circle cx="15" cy="38" r="4"/><circle cx="107" cy="38" r="4"/><circle cx="60" cy="9" r="3"/><circle cx="60" cy="67" r="3"/><path class="signal" d="M15 38h30m30 0h32M29 38V15h15m47 23v24H76"/></svg></div>
+      <div class="top"><h3>Net Ghost</h3><span class="yr">2026</span></div>
+      <p>ESP32-S3 handheld network &amp; security tester — diagnostics, switch discovery, packet capture, on-device and web UI.</p>
+      <div class="links"><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub →</a></div>
+    </article>
+<article class="card" id="rv32i-core">
       <div class="project-art" aria-hidden="true">
         <svg viewBox="0 0 122 76" focusable="false">
           <path class="art-base" d="M3 38h116M105 29V17H61v12M61 47v12h28"/>
@@ -188,31 +212,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
       </div>
       <div class="top"><h3>RV32I Processor</h3><span class="yr">2026</span></div>
       <p>Single-cycle and five-stage SystemVerilog cores with a triggerable pipeline trace. Forwarding reduced the simulated C workload from 12,442 to 9,130 cycles with identical results.</p>
-      <div class="links"><a href="projects/rv32i/">See test results →</a><a href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">GitHub →</a></div>
-    </article>
-
-    <article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><path class="art-base" d="M15 38h30m30 0h32M60 23V9m0 44v14M29 38V15h15m47 23V15H76M29 38v24h15m47-24v24H76"/><rect x="45" y="23" width="30" height="30" rx="4"/><path d="M52 33h16m-16 6h16m-12 7h8"/><circle cx="15" cy="38" r="4"/><circle cx="107" cy="38" r="4"/><circle cx="60" cy="9" r="3"/><circle cx="60" cy="67" r="3"/><path class="signal" d="M15 38h30m30 0h32M29 38V15h15m47 23v24H76"/></svg><span class="project-number">01</span></div>
-      <div class="top"><h3>Net Ghost</h3><span class="yr">2026</span></div>
-      <p>ESP32-S3 handheld network &amp; security tester — diagnostics, switch discovery, packet capture, on-device and web UI.</p>
-      <div class="links"><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub →</a></div>
-    </article>
-
-    <article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><path class="art-base" d="M8 56h105M8 19h105"/><rect x="12" y="28" width="20" height="20" rx="3"/><path d="M17 34h10m-10 5h6"/><path class="art-base" d="M32 38h12l8-14 9 29 11-39 10 33 7-9h22"/><path class="signal slow" d="M32 38h12l8-14 9 29 11-39 10 33 7-9h22"/><circle class="led" cx="105" cy="19" r="2"/></svg><span class="project-number">02</span></div>
-      <div class="top"><h3>SENTRY</h3><span class="yr">2026</span></div>
-      <p>ESP32-S3 closet monitor with a Raspberry Pi hub over MQTT. UCF Senior Design.</p>
-      <div class="links"><a href="https://github.com/youssefamarir/sentry-prototype" target="_blank" rel="noopener">GitHub →</a></div>
-    </article>
-
-    <article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><rect x="14" y="25" width="42" height="26" rx="4"/><circle cx="26" cy="38" r="7"/><circle cx="44" cy="38" r="7"/><circle class="art-base" cx="26" cy="38" r="3"/><circle class="art-base" cx="44" cy="38" r="3"/><path class="radar" d="M68 26a17 17 0 010 24"/><path class="radar delayed" d="M82 18a29 29 0 010 40"/><path class="art-base" d="M108 14v48M23 55v7h24v-7"/></svg><span class="project-number">03</span></div>
-      <div class="top"><h3>MSP430 Range Finder</h3><span class="yr">2025</span></div>
-      <p>Ultrasonic range finder built end to end — bare-metal firmware plus custom PCBs.</p>
-      <div class="links"><a href="https://github.com/youssefamarir/msp430-range-finder" target="_blank" rel="noopener">GitHub →</a></div>
-    </article>
-
-    <article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><rect x="5" y="23" width="29" height="29" rx="3"/><rect x="87" y="23" width="29" height="29" rx="3"/><path class="art-base" d="M34 31h53M34 45h53"/><path class="signal" d="M34 31h53M87 45H34"/><path d="M13 33h13m-13 8h8M94 33h14m-14 8h9"/><circle class="led" cx="60" cy="31" r="2"/></svg><span class="project-number">04</span></div>
-      <div class="top"><h3>STM32 CAN Control</h3><span class="yr">2026</span></div>
-      <p>Two-node CAN bus motor control in C with FreeRTOS, PWM, and a safe-shutdown timeout.</p>
-      <div class="links"><span class="soon">In progress</span></div>
+      <div class="links"><a href="projects/rv32i/index.html">See test results →</a><a href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">GitHub →</a></div>
     </article>
 
   </div>
@@ -226,8 +226,9 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
     <span class="chip">FreeRTOS</span><span class="chip">STM32</span><span class="chip">ESP32-S3</span>
     <span class="chip">MSP430</span><span class="chip">I2C / SPI / UART</span><span class="chip">CAN bus</span>
     <span class="chip">Ethernet / MQTT</span><span class="chip">PCB design</span><span class="chip">Board bring-up</span>
-    <span class="chip">Oscilloscope</span><span class="chip">PlatformIO</span><span class="chip">ESP-IDF</span>
+    <span class="chip">Oscilloscope</span><span class="chip">Digital multimeter</span><span class="chip">Bench power supply</span><span class="chip">Logic analyzer</span><span class="chip">PlatformIO</span><span class="chip">ESP-IDF</span>
   </div>
+<div class="career"><h3>Westgate Resorts · Orlando</h3><p>I started in IT inventory in 2020 and moved into field support in 2022. I’ve replaced a building’s network infrastructure, configured Cisco and Ruckus switches and diagnosed serial interface faults on payment equipment.</p></div>
 </section>
 
 <section id="contact" class="contact">
