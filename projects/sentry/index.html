@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTRY | Youssef Amarir</title>
+<meta name="description" content="ESP32-S3 network room monitor with a custom PCB, LLDP/CDP switch discovery, LVGL touchscreen and a Raspberry Pi hub.">
+<meta property="og:title" content="SENTRY | Youssef Amarir">
+<meta property="og:description" content="ESP32-S3 network room monitor with a custom PCB, LLDP/CDP switch discovery, LVGL touchscreen and a Raspberry Pi hub.">
+<meta property="og:image" content="https://youssefamarir.github.io/img/og.png">
+<meta name="theme-color" content="#090b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090b0c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23ff763b' stroke-width='2'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23ff763b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body class="pj">
+<canvas id="circuit-background" aria-hidden="true"></canvas>
+<div class="page-progress" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a href="../../" class="brand">youssef<b>.</b>amarir</a>
+    <ul>
+      <li><a href="../../#projects">Projects</a></li>
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#skills">Skills</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="cta" href="../../Youssef_Amarir_Resume.pdf?v=bw2" target="_blank" rel="noopener">Resume ↓</a>
+      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="pj-hero">
+  <a class="crumb" href="../../#sentry">← All projects</a>
+  <div class="eyebrow">Firmware · PCB · Python · Jan 2026 – present</div>
+  <h1>SENTRY</h1>
+  <p class="lead">A network room monitor. It watches the temperature and air in a network closet and reports which switch port it’s plugged into, so when a room starts heating up you can see how fast and trace the node back to its switch. I designed the hardware, wrote the ESP32-S3 firmware and the LVGL interface, and built the Raspberry Pi hub software.</p>
+  <div class="tags"><span>ESP32-S3</span><span>ESP-IDF</span><span>C</span><span>LVGL</span><span>MQTT</span><span>I2C</span><span>SPI</span><span>Fusion Electronics</span><span>Python</span><span>Flask</span><span>SQLite</span></div>
+  <div class="btns"><a class="btn primary" href="https://github.com/youssefamarir/sentry-prototype" target="_blank" rel="noopener">Firmware, hub and PCB files ↗</a><a class="btn ghost" href="#board">Explore the board</a></div>
+</header>
+
+<section style="padding-top:40px">
+  <div class="kpis">
+    <div><b data-count="97">97</b><span>components on a two-layer main board</span></div>
+    <div><b data-count="1012">1,012</b><span>routed segments and 132 vias</span></div>
+    <div><b>3 s</b><span>MQTT telemetry with a retained Last Will</span></div>
+    <div><b data-count="16">16</b><span>LVGL touchscreen pages</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it fits together</h2>
+  <p>The node reads its sensors, learns where it sits on the network from the switch’s own discovery frames, and publishes to a hub that stores history and serves the dashboards.</p>
+  <div class="two" style="margin-top:20px">
+    <div><svg class="flow-svg" viewBox="0 0 520 250" role="img" aria-label="Data flow: sensors to ESP32-S3 node, LLDP and CDP from the switch, MQTT to a Raspberry Pi hub with SQLite and dashboards">
+            <rect class="box" x="6" y="20" width="118" height="54" rx="8"/><text x="65" y="44" text-anchor="middle">BME688</text><text x="65" y="61" text-anchor="middle" class="s">I2C · temp, RH, gas</text>
+            <rect class="box" x="6" y="98" width="118" height="54" rx="8"/><text x="65" y="122" text-anchor="middle">MQ-2</text><text x="65" y="139" text-anchor="middle" class="s">ADC · smoke</text>
+            <rect class="box hot" x="186" y="52" width="140" height="70" rx="9"/><text x="256" y="80" text-anchor="middle">ESP32-S3 node</text><text x="256" y="98" text-anchor="middle" class="s">W5500 + Wi-Fi · LVGL</text>
+            <rect class="box" x="186" y="176" width="140" height="54" rx="8"/><text x="256" y="200" text-anchor="middle">Switch</text><text x="256" y="217" text-anchor="middle" class="s">LLDP / CDP / FDP</text>
+            <rect class="box" x="388" y="20" width="126" height="54" rx="8"/><text x="451" y="44" text-anchor="middle">Pi hub</text><text x="451" y="61" text-anchor="middle" class="s">Mosquitto · SQLite</text>
+            <rect class="box" x="388" y="110" width="126" height="54" rx="8"/><text x="451" y="134" text-anchor="middle">Dashboards</text><text x="451" y="151" text-anchor="middle" class="s">PyQt5 · Flask</text>
+            <path class="wire" d="M124 47h30c16 0 16 28 32 28M124 125h30c16 0 16-28 32-28M256 176v-54M326 72h30c16 0 16-25 32-25M451 74v36"/>
+            <path class="dash" d="M124 47h30c16 0 16 28 32 28M124 125h30c16 0 16-28 32-28"/>
+            <path class="dash b" d="M256 176v-54"/>
+            <path class="dash g" d="M326 72h30c16 0 16-25 32-25M451 74v36"/>
+            <text x="248" y="168" class="s" text-anchor="end">switch name, port, VLAN</text>
+            <text x="336" y="98" class="s">MQTT</text>
+          </svg></div>
+    <div class="prose"><ul>
+      <li><b>Sensing.</b> Temperature, humidity, pressure and gas resistance from a BME688 over I2C, plus an MQ-2 smoke sensor on the ADC.</li>
+      <li><b>Network position.</b> W5500 Ethernet over SPI runs alongside Wi-Fi. The node parses raw LLDP, CDP and FDP frames for the switch name, port, VLAN and management IP.</li>
+      <li><b>Telemetry.</b> JSON over MQTT every 3 seconds with a retained Last Will, so the hub knows when a node drops off.</li>
+      <li><b>Early warning.</b> 30 days of history in flash and trend-based alerts, for example “Temp rising: about 12 min to HIGH”.</li>
+      <li><b>Hub.</b> A Raspberry Pi runs Mosquitto, an ingest service, SQLite, a PyQt5 touchscreen dashboard and a Flask web dashboard. New nodes show up on their own.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Node dashboard</h2>
+  <p>The node serves its own web dashboard over HTTP and WebSocket. These are rendered from the real web app with sample data, not readings from a live install.</p>
+  <figure class="fig dark"><img src="../../img/sentry/dashboard.webp" data-zoom="../../img/sentry/dashboard.webp" width="2220" height="910" alt="SENTRY overview with temperature, humidity, air quality, smoke, pressure and Wi-Fi cards"><figcaption>Overview tab. Each card turns amber or red against the thresholds set on the node.</figcaption></figure>
+  <figure class="fig dark"><img loading="lazy" src="../../img/sentry/network.webp" data-zoom="../../img/sentry/network.webp" width="1110" height="632" alt="SENTRY network tab with connection details beside the Wi-Fi selector"><figcaption>Network tab: connection details beside the Wi-Fi selector and diagnostic controls.</figcaption></figure>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Touchscreen task</th><th>Pages</th></tr></thead>
+    <tbody>
+      <tr><td>Check room status</td><td>Home, Warnings</td></tr>
+      <tr><td>Inspect sensor readings</td><td>Temperature, Humidity, Pressure, Air quality, Smoke</td></tr>
+      <tr><td>Trace a connection</td><td>Ethernet, Switch, Wi-Fi, Hub</td></tr>
+      <tr><td>Configure and maintain the node</td><td>Email alerts, Tools, Settings, Calibration, System</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="board">
+  <h2>Custom main board</h2>
+  <p>Laid out in Fusion Electronics around an ESP32-S3-WROOM-1 module, with a W5500 Ethernet controller, TCA9548A I2C mux, MCP23017 GPIO expander, a PoE module footprint and an 18650 battery holder. Scroll or pinch to zoom, drag to pan.</p>
+  <div class="pcb-view" data-pcbview>
+    <div class="pcb-tools"><button type="button" data-z="+" aria-label="Zoom in">+</button><button type="button" data-z="-" aria-label="Zoom out">−</button><button type="button" data-z="0">Fit</button></div>
+    <img src="../../img/sentry/pcb-routing.svg" alt="SENTRY main board routing: red top-layer traces, blue bottom-layer traces, pads and vias" draggable="false">
+    <span class="pcb-hint">Top copper red · bottom copper blue</span>
+  </div>
+  <p class="cap" style="margin-top:10px">Routing illustration generated from the board’s CAD coordinates. Copper pours and exact pad stacks are in the native file.</p>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Property</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Board outline</td><td>160 × 135.56 mm, two layers</td></tr>
+      <tr><td>Placed components</td><td>97</td></tr>
+      <tr><td>Signals / contact references</td><td>98 / 357</td></tr>
+      <tr><td>Routed segments</td><td>1,012 (777 top, 235 bottom)</td></tr>
+      <tr><td>Vias</td><td>132</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Build history</h2>
+  <p>I started on an off-the-shelf board to prove the sensing, Ethernet and switch discovery before committing to my own PCB.</p>
+  <div class="timeline" style="margin-top:26px">
+    <span class="fill" aria-hidden="true"></span>
+    <div class="tl"><div class="when">Jan 2026 · prototype</div><h3>Waveshare ESP32-S3-ETH</h3><div class="where">1.28" GC9A01 round touchscreen, external BME688</div><p>Proved sensor readings, W5500 Ethernet and Wi-Fi together, LLDP/CDP switch discovery and MQTT to the hub. This board later became the base for <a style="color:var(--accent)" href="../net-ghost/">Net Ghost</a>.</p></div>
+    <div class="tl"><div class="when">2026 · current</div><h3>Custom main board</h3><div class="where">ESP32-S3-WROOM-1, 4" ST7796S display with XPT2046 touch, BME688, MQ-2, PoE and battery power</div><p>The full node: 16-page UI, smoke sensing, alerts, 30-day history and the web dashboard. Every peripheral is optional; a missing sensor or cable shows a message on its page and the rest keeps running.</p></div>
+  </div>
+  <div class="next-proj"><a href="../rv32i/">← Previous<b>RV32I processor</b></a><a href="../net-ghost/" style="text-align:right">Next →<b>Net Ghost</b></a></div>
+</section>
+
+<footer>
+  <span>© <span id="yr"></span> Youssef Amarir</span>
+  <span>Orlando, FL · <a href="mailto:youssefamarir@gmail.com">youssefamarir@gmail.com</a></span>
+</footer>
+<script src="../../assets/main.js?v=3"></script>
+
+</body>
+</html>

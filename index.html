@@ -3,139 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Youssef Amarir — Embedded Systems & Firmware</title>
-<meta name="description" content="Youssef Amarir — Computer Engineer building embedded systems, firmware, and hardware. UCF, Dec 2026.">
+<title>Youssef Amarir · FPGA and Embedded Systems</title>
+<meta name="description" content="Youssef Amarir, computer engineer in Orlando. M.S. Computer Engineering (VLSI) at UCF. RTL design and verification in SystemVerilog, embedded C firmware and custom PCBs.">
+<meta property="og:title" content="Youssef Amarir · FPGA and Embedded Systems">
+<meta property="og:description" content="RISC-V cores, verification testbenches, ESP32 and STM32 firmware, and boards I designed and brought up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youssefamarir.github.io/">
+<meta property="og:image" content="https://youssefamarir.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090b0c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23ff763b' stroke-width='2'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23ff763b' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#090b0c;--panel:#101314;--line:#25292a;--text:#f4f4f2;--dim:#a4aaa8;--faint:#747e7a;--accent:#ff763b;--accent2:#ffb583;--mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Space Grotesk",var(--sans);--max:1180px;--ease:cubic-bezier(.2,.75,.25,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:105px}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
-::selection{background:var(--accent);color:var(--bg)}
-[hidden]{display:none!important}
-#circuit-background{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.65}
-.page-progress{position:fixed;left:0;top:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--accent);z-index:100;box-shadow:0 0 12px #ff763b66}
-.nav{position:sticky;top:0;z-index:30;border-bottom:1px solid #ffffff0c;background:#090b0cd9;backdrop-filter:blur(18px)}
-.nav .wrap{max-width:var(--max);margin:auto;padding:19px 32px;display:flex;align-items:center;gap:32px;justify-content:space-between}
-.brand{font-family:var(--mono);font-size:14px;letter-spacing:-.7px;white-space:nowrap}
-.brand b{color:var(--accent)}
-.nav ul{display:flex;gap:30px;list-style:none;font-size:13px;color:var(--dim);margin-left:auto}
-.nav ul a{position:relative;transition:color .2s}
-.nav ul a::after{content:"";position:absolute;bottom:-9px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .3s var(--ease)}
-.nav ul a:hover,.nav ul a.active{color:var(--text)}
-.nav ul a.active::after{transform:scaleX(1)}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.nav .cta{font-family:var(--mono);font-size:11px;border:1px solid #ffffff22;padding:8px 14px;border-radius:6px;transition:border-color .2s,color .2s}
-.nav .cta:hover{border-color:var(--accent);color:var(--accent)}
-.motion-toggle{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff18;background:transparent;border-radius:6px;color:var(--dim);cursor:pointer;transition:color .2s,border-color .2s}
-.motion-toggle:hover{color:var(--accent);border-color:var(--accent)}
-.motion-toggle svg{width:12px;height:12px;fill:currentColor}
-.motion-toggle .play-icon{display:none}
-.motion-toggle[aria-pressed="true"] .pause-icon{display:none}
-.motion-toggle[aria-pressed="true"] .play-icon{display:block}
-.hero{max-width:var(--max);margin:0 auto;min-height:720px;padding:105px 32px 80px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;position:relative;gap:10px}
-.hero-copy{position:relative;z-index:2}
-.tag{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:28px;display:flex;align-items:center;gap:9px;letter-spacing:.1px}
-.tag .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;box-shadow:0 0 12px #ff763b77;animation:status 3s ease-in-out infinite}
-.hero h1{font-family:var(--head);font-weight:600;letter-spacing:-3.5px;line-height:1.06;font-size:clamp(58px,6.5vw,82px);margin-bottom:26px}
-.hero h1 .intro{display:block;color:var(--dim);font-size:.46em;letter-spacing:-1.4px;line-height:1.3;margin-bottom:20px;font-weight:500}
-.hero h1 .grad{color:var(--accent);display:inline;background:linear-gradient(110deg,#ff763b 25%,#ffb583 47%,#ff763b 72%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 12s ease-in-out infinite}
-.hero p.lead{font-size:15px;color:var(--dim);max-width:430px;margin-bottom:31px;line-height:1.85}
-.btns{display:flex;flex-wrap:wrap;gap:11px}
-.btn{font-family:var(--mono);font-size:11px;padding:12px 18px;border-radius:6px;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,color .25s;position:relative}
-.btn.primary{background:var(--accent);color:#17100c;font-weight:600}
-.btn.primary:hover{transform:translateY(-3px);box-shadow:0 7px 30px #ff763b28}
-.btn.ghost{border-color:#ffffff25;background:#090b0c66}
-.btn.ghost:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--accent)}
-.hero-art{position:relative;min-width:0;aspect-ratio:1/1.12;isolation:isolate;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-.hero-art::before{content:"";position:absolute;inset:15%;background:radial-gradient(ellipse,#ff763b0c,transparent 65%);filter:blur(15px);z-index:-1}
-.hero-art canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-.hero-art canvas:active{cursor:grabbing}
-.board-ring{position:absolute;width:84%;aspect-ratio:1;border:1px solid #ffffff0b;border-radius:50%;transform:rotateX(25deg);pointer-events:none}
-.board-ring::before{content:"";position:absolute;inset:13%;border:1px dashed #ffffff0a;border-radius:50%}
-.board-ring::after{content:"";position:absolute;inset:-18px;border:1px solid #ffffff05;border-radius:50%}
-.board-label{font-family:var(--mono);font-size:9px;letter-spacing:1.7px;position:absolute;left:50%;bottom:9%;transform:translateX(-50%);color:var(--faint);white-space:nowrap;display:flex;align-items:center;gap:9px;pointer-events:none}
-.board-label span{display:block;width:18px;height:1px;background:var(--accent);opacity:.5}
-.hero-caption{position:absolute;left:32px;bottom:16px;display:flex;align-items:center;gap:13px;font:9px var(--mono);letter-spacing:1.5px;color:var(--faint)}
-.hero-caption::before{content:"";height:27px;width:1px;background:linear-gradient(var(--accent),transparent);animation:scroll-mark 2.6s ease-in-out infinite}
-section{max-width:var(--max);margin:0 auto;padding:95px 32px 0;position:relative}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;padding-bottom:25px;border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:9px}
-.eyebrow::before{content:"";width:15px;height:1px;background:var(--accent)}
-h2.sec{font-family:var(--head);font-size:clamp(30px,4vw,40px);font-weight:500;letter-spacing:-1.3px;line-height:1.2}
-.section-index{color:var(--faint);font:10px var(--mono);letter-spacing:1px}
-.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#121617ee,#0d1011f5);padding:29px 29px 25px;transition:border-color .3s,box-shadow .3s,transform .4s var(--ease)}
-.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),#ff763b09,transparent 75%);opacity:0;transition:opacity .3s}
-.card:hover{border-color:#ff763b66;box-shadow:0 20px 45px #00000022;transform:translateY(-5px)}
-.card:hover::before{opacity:1}
-.project-art{height:78px;margin-bottom:26px;display:flex;justify-content:space-between;align-items:flex-start}
-.project-art svg{width:122px;height:75px;overflow:visible;fill:none;stroke:var(--accent);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
-.project-art .art-base{stroke:#39403d}
-.project-art .signal{stroke-dasharray:5 30;animation:flow 5s linear infinite;opacity:.85}
-.project-art .slow{animation-duration:8s}
-.project-number{font:9px var(--mono);color:var(--faint);letter-spacing:1px}
-.project-art .radar{transform-origin:35px 38px;animation:radar 4s ease-out infinite}
-.project-art .radar.delayed{animation-delay:-2s}
-.project-art .led{fill:var(--accent);stroke:none;animation:led 3.5s ease-in-out infinite}
-.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:11px}
-.card h3{font-family:var(--head);font-size:21px;font-weight:500;letter-spacing:-.5px;transition:color .2s}
-.card:hover h3{color:var(--accent)}
-.card .yr{font-family:var(--mono);font-size:10px;color:var(--faint)}
-.card p{color:var(--dim);font-size:13px;line-height:1.85;max-width:420px;min-height:72px;margin-bottom:26px}
-.card .links{font-size:10px;font-family:var(--mono);position:relative;z-index:2;padding-top:16px;border-top:1px solid #ffffff0a}
-.card .links a{display:inline-flex;gap:12px;align-items:center;color:var(--accent);padding:4px 0;transition:letter-spacing .3s}
-.card .links a:hover{letter-spacing:.6px}
-.card .links .soon{color:var(--faint);display:inline-flex;align-items:center;gap:7px}
-.soon::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75;animation:led 3s ease-in-out infinite}
-.chips{display:flex;flex-wrap:wrap;gap:10px;max-width:1000px}
-.chip{font-size:11px;font-family:var(--mono);color:#bcc2be;background:#101415e6;border:1px solid var(--line);padding:11px 16px;border-radius:6px;transition:transform .25s,border-color .25s,color .25s,background .25s}
-.chip:hover{transform:translateY(-3px);border-color:#ff763b88;color:var(--accent2);background:#1d1713}
-.contact{text-align:center;padding-top:130px;padding-bottom:0}
-.contact-inner{position:relative;overflow:hidden;padding:75px 25px 70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.contact-inner::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center bottom,#ff763b09,transparent 70%)}
-.contact .eyebrow{justify-content:center;margin-bottom:22px}
-.contact h2{font-family:var(--head);font-size:clamp(32px,5vw,55px);font-weight:500;letter-spacing:-2px;line-height:1.2;margin-bottom:17px}
-.contact h2 .grad{color:var(--accent)}
-.contact p{color:var(--dim);max-width:440px;margin:0 auto 28px;font-size:14px}
-.contact .btns{justify-content:center;position:relative}
-footer{max-width:var(--max);margin:0 auto;padding:31px 32px 35px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--faint);font-size:9px;font-family:var(--mono)}
-footer a{transition:color .2s}
-footer a:hover{color:var(--accent)}
-.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--delay,0ms)}
-.js .reveal.in{opacity:1;transform:translateY(0)}
-.js .card.reveal.in:hover{transform:translateY(-5px)}
-.hero-copy>.tag{animation:rise .8s .05s var(--ease) both}
-.hero-copy>h1{animation:rise .9s .15s var(--ease) both}
-.hero-copy>.lead{animation:rise .9s .25s var(--ease) both}
-.hero-copy>.btns{animation:rise .9s .35s var(--ease) both}
-.hero-art{animation:arrive 1.5s .15s var(--ease) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes arrive{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes status{0%,100%{box-shadow:0 0 0 0 #ff763b33}60%{box-shadow:0 0 0 6px #ff763b00}}
-@keyframes shine{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-@keyframes flow{to{stroke-dashoffset:-140}}
-@keyframes radar{0%{opacity:.7;transform:scale(.8)}100%{opacity:0;transform:scale(1.45)}}
-@keyframes led{0%,100%{opacity:.4}50%{opacity:1}}
-@keyframes scroll-mark{0%,100%{opacity:.4;transform:translateY(-3px)}50%{opacity:1;transform:translateY(3px)}}
-html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused!important}
-@media(min-width:1300px){.hero-art{margin-right:-25px}}
-@media(max-width:980px){.hero{grid-template-columns:1.15fr 1fr;min-height:660px;padding-top:85px}.hero h1{font-size:66px;letter-spacing:-3px}.tag{max-width:340px;font-size:9px}.hero p.lead{font-size:14px}.btn{padding:11px 14px;font-size:10px}.hero-art{margin-left:-15px;margin-right:-25px}.board-label{font-size:8px;letter-spacing:1px}}
-@media(max-width:720px){.nav .wrap{padding:15px 22px;gap:20px}.nav ul{gap:18px}.nav ul a{font-size:11px}.nav .cta{padding:7px 11px;font-size:10px}.nav-actions{gap:8px}.hero{grid-template-columns:1fr;min-height:unset;padding:75px 24px 45px;gap:0}.hero-copy{max-width:580px}.tag{max-width:100%;font-size:9px;letter-spacing:-.2px}.hero h1{font-size:clamp(58px,12vw,78px);letter-spacing:-3px;max-width:530px}.hero h1 .intro{font-size:.46em}.hero p.lead{max-width:410px;font-size:14px}.hero .btn{font-size:10px;padding:12px 17px}.hero-art{height:340px;aspect-ratio:auto;width:100%;max-width:480px;margin:-3px auto -10px}.board-ring{width:64%}.board-label{bottom:7%;font-size:8px}.hero-caption{display:none}section{padding:75px 24px 0}.section-head{margin-bottom:22px;padding-bottom:21px}.card{padding:24px}.card p{font-size:12px}.card h3{font-size:19px}.project-art{margin-bottom:18px;height:65px}.project-art svg{width:105px;height:65px}.contact{padding-top:80px}.contact-inner{padding:58px 12px}.contact h2{letter-spacing:-1.2px}.contact p{font-size:13px}footer{padding:26px 24px;font-size:9px}}
-@media(max-width:520px){.brand{font-size:12px}.nav .wrap{gap:10px}.nav ul{gap:13px}.nav ul li:last-child{display:none}.motion-toggle{width:30px;height:30px}.nav-actions{gap:6px}.nav .cta{font-size:9px;padding:7px 9px}.hero{padding-top:57px}.hero h1{font-size:clamp(52px,13.5vw,68px)}.hero-art{height:310px}.projects-grid{grid-template-columns:1fr;gap:15px}.card p{min-height:unset;font-size:13px}.card h3{font-size:22px}.project-art{height:67px;margin-bottom:18px}.project-art svg{width:120px;height:72px}.card .links{font-size:11px}.chip{font-size:10px;padding:10px 12px}.chips{gap:8px}.contact .btn{padding:12px 16px}.section-index{font-size:9px}footer{flex-direction:column;gap:7px}.tag{font-size:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
-
-</style>
-<style>
-.feature{grid-column:1/-1}.feature p{max-width:720px;min-height:0}.card p,.hero p.lead{font-size:16px;line-height:1.6}.card .links{font-size:13px}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:26px;color:#c3cdce;font-size:15px;line-height:1.65}.flow b{display:block;color:var(--accent);font:13px var(--mono);margin-bottom:10px}.career{border-top:1px solid var(--line);margin-top:42px;padding-top:28px}.career p{max-width:750px;color:var(--dim);margin-top:12px;line-height:1.65}
-@media(max-width:720px){.flow{grid-template-columns:1fr;gap:16px}.hero h1 .intro{font-size:18px;letter-spacing:0}.tag{white-space:normal}.projects-grid{grid-template-columns:minmax(0,1fr)}}
-</style></head>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=3">
+</head>
 <body>
 <canvas id="circuit-background" aria-hidden="true"></canvas>
 <div class="page-progress" aria-hidden="true"></div>
@@ -145,103 +27,273 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
     <a href="#top" class="brand">youssef<b>.</b>amarir</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-    <a class="cta resume-link" href="Youssef_Amarir_Resume.pdf?v=bw2" target="_blank" rel="noopener">Resume ↓</a>
-    <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
+      <a class="cta" href="Youssef_Amarir_Resume.pdf?v=bw2" target="_blank" rel="noopener">Resume ↓</a>
+      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="hero-copy">
-  <div class="tag"><span class="dot"></span>Open to embedded &amp; firmware roles · will relocate</div>
-  <h1><span class="intro">UCF · M.S. student</span>I build<br><span class="grad">embedded systems</span>.</h1>
-  <p class="lead">I’m Youssef Amarir, a computer engineer in Orlando. I write C/C++ firmware, design custom PCBs and test them on the bench.</p>
-  <div class="btns">
-    <a class="btn primary" href="#projects">View my work</a>
-    <a class="btn ghost resume-link" href="Youssef_Amarir_Resume.pdf?v=bw2" target="_blank" rel="noopener">Resume</a>
-    <a class="btn ghost" href="https://github.com/youssefamarir" target="_blank" rel="noopener">GitHub</a>
+    <div class="tag"><span class="dot"></span>Open to FPGA, design verification and embedded roles · will relocate</div>
+    <h1><span class="intro">UCF · M.S. Computer Engineering, VLSI track</span>I build<br><span class="rot" data-words='["FPGA designs","RISC-V cores","firmware in C","my own PCBs","testbenches"]'>FPGA designs</span><span class="caret" aria-hidden="true"></span></h1>
+    <p class="lead">I’m Youssef Amarir, a computer engineer in Orlando. I <b>write and verify RTL</b> in SystemVerilog, <b>write C firmware</b> for microcontrollers, and <b>design and bring up my own boards</b>.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn ghost" href="Youssef_Amarir_Resume.pdf?v=bw2" target="_blank" rel="noopener">Resume</a>
+      <a class="btn ghost" href="https://github.com/youssefamarir" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
-  </div>
-  <figure class="hero-art" role="img" aria-label="Rotating 3D illustration of an embedded circuit board"><div class="board-ring" aria-hidden="true"></div><canvas id="pcb" aria-hidden="true"></canvas><figcaption class="board-label"><span></span> HARDWARE + FIRMWARE <span></span></figcaption></figure>
+  <figure class="hero-art" role="img" aria-label="Rotating 3D illustration of a circuit board. Drag to turn it."><div class="board-ring" aria-hidden="true"></div><canvas id="pcb" aria-hidden="true"></canvas><figcaption class="board-label"><span></span> DRAG TO ROTATE <span></span></figcaption></figure>
   <a class="hero-caption" href="#projects">SCROLL TO EXPLORE</a>
 </header>
 
+<div class="stats" aria-label="Highlights">
+  <div class="stat"><div class="num" data-count="38109">38,109</div><p>retired instructions checked against my Python ISA model</p></div>
+  <div class="stat"><div class="num"><span data-count="20">20</span><small>/20</small></div><p>hidden hardware trojans and faults found by my testbench</p></div>
+  <div class="stat"><div class="num" data-count="97">97</div><p>components on the SENTRY main board I laid out</p></div>
+  <div class="stat"><div class="num"><span data-count="1.7" data-dec="1">1.7</span><small>mm</small></div><p>resolution of my MSP430 ultrasonic range finder</p></div>
+</div>
+
 <section id="projects">
-  <div class="section-head"><div><div class="eyebrow">Selected work</div>
-  <h2 class="sec">Projects</h2></div><span class="section-index" aria-hidden="true">01 / PROJECTS</span></div>
+  <div class="section-head"><div><div class="eyebrow">Selected work</div><h2 class="sec">Projects</h2></div><span class="section-index" aria-hidden="true">01 / PROJECTS</span></div>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="rtl" aria-pressed="false">RTL &amp; verification</button>
+    <button type="button" data-f="fw" aria-pressed="false">Firmware</button>
+    <button type="button" data-f="hw" aria-pressed="false">Hardware &amp; PCB</button>
+  </div>
+
   <div class="projects-grid">
 
-    <article class="card feature" id="sentry"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><path class="art-base" d="M8 56h105M8 19h105"/><rect x="12" y="28" width="20" height="20" rx="3"/><path d="M17 34h10m-10 5h6"/><path class="art-base" d="M32 38h12l8-14 9 29 11-39 10 33 7-9h22"/><path class="signal slow" d="M32 38h12l8-14 9 29 11-39 10 33 7-9h22"/><circle class="led" cx="105" cy="19" r="2"/></svg></div>
-      <div class="top"><h3>SENTRY · Network room monitor</h3><span class="yr">2026</span></div>
-      <p>I designed and prototyped the hardware and wrote all the firmware and software for my personal build. A technician can see which network closet is heating up and trace the sensor to its switch port.</p>
-  <figure style="margin:0 0 24px"><a href="overview.png"><img loading="lazy" style="width:100%;border-radius:8px" src="overview.png" alt="SENTRY web dashboard with six sensor and connectivity cards"></a><figcaption style="color:var(--dim);font-size:14px">Web dashboard · Sample data · <a style="color:var(--accent)" href="network.png">View network screen →</a></figcaption></figure><div class="flow"><div><b>01 / Sense</b>BME688 → ESP32-S3 over I2C. The touchscreen shows live readings.</div><div><b>02 / Identify</b>LLDP and CDP identify the switch and port. MQTT carries readings to the hub.</div><div><b>03 / Review</b>A Raspberry Pi stores readings in SQLite and serves a Flask dashboard.</div></div>
-      <div class="links"><a href="https://github.com/youssefamarir/sentry-prototype" target="_blank" rel="noopener">Explore SENTRY on GitHub →</a></div>
-    </article>
-<article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><rect x="5" y="23" width="29" height="29" rx="3"/><rect x="87" y="23" width="29" height="29" rx="3"/><path class="art-base" d="M34 31h53M34 45h53"/><path class="signal" d="M34 31h53M87 45H34"/><path d="M13 33h13m-13 8h8M94 33h14m-14 8h9"/><circle class="led" cx="60" cy="31" r="2"/></svg></div>
-      <div class="top"><h3>STM32 CAN Control</h3><span class="yr">2026</span></div>
-      <p>Two STM32G474 boards exchange motor commands over CAN. I tested the timeout on hardware to verify that the motor stops when commands drop out.</p>
-      <div class="links"><span class="soon">Embedded C · FreeRTOS · ADC · PWM</span></div>
-    </article>
-<article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><rect x="14" y="25" width="42" height="26" rx="4"/><circle cx="26" cy="38" r="7"/><circle cx="44" cy="38" r="7"/><circle class="art-base" cx="26" cy="38" r="3"/><circle class="art-base" cx="44" cy="38" r="3"/><path class="radar" d="M68 26a17 17 0 010 24"/><path class="radar delayed" d="M82 18a29 29 0 010 40"/><path class="art-base" d="M108 14v48M23 55v7h24v-7"/></svg></div>
-      <div class="top"><h3>MSP430 Range Finder</h3><span class="yr">2025</span></div>
-      <p>I timed ultrasonic echoes to measure distance with 1.7 mm resolution, then tested my 3.3 V and 5 V boost converter boards under load.</p>
-      <div class="links"><a href="https://github.com/youssefamarir/msp430-range-finder" target="_blank" rel="noopener">Power tests &amp; source →</a></div>
-    </article>
-<article class="card"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 122 76"><path class="art-base" d="M15 38h30m30 0h32M60 23V9m0 44v14M29 38V15h15m47 23V15H76M29 38v24h15m47-24v24H76"/><rect x="45" y="23" width="30" height="30" rx="4"/><path d="M52 33h16m-16 6h16m-12 7h8"/><circle cx="15" cy="38" r="4"/><circle cx="107" cy="38" r="4"/><circle cx="60" cy="9" r="3"/><circle cx="60" cy="67" r="3"/><path class="signal" d="M15 38h30m30 0h32M29 38V15h15m47 23v24H76"/></svg></div>
-      <div class="top"><h3>Net Ghost</h3><span class="yr">2026</span></div>
-      <p>ESP32-S3 handheld network &amp; security tester — diagnostics, switch discovery, packet capture, on-device and web UI.</p>
-      <div class="links"><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub →</a></div>
-    </article>
-<article class="card" id="rv32i-core">
-      <div class="project-art" aria-hidden="true">
-        <svg viewBox="0 0 122 76" focusable="false">
-          <path class="art-base" d="M3 38h116M105 29V17H61v12M61 47v12h28"/>
-          <rect x="9" y="29" width="16" height="18" rx="3"/>
-          <rect x="31" y="29" width="16" height="18" rx="3"/>
-          <rect x="53" y="29" width="16" height="18" rx="3"/>
-          <rect x="75" y="29" width="16" height="18" rx="3"/>
-          <rect x="97" y="29" width="16" height="18" rx="3"/>
-          <path class="signal" d="M3 38h116"/>
-          <path class="signal slow" d="M105 29V17H61v12"/>
-          <circle class="led" cx="89" cy="59" r="2.5"/>
-        </svg>
+    <!-- RV32I -->
+    <article class="card feature" id="rv32i-core" data-cat="rtl">
+      <div class="split">
+        <div>
+          <div class="kicker"><b>RTL · SystemVerilog</b><span>Nov 2026</span></div>
+          <h3>RV32I processor, single-cycle and five-stage pipeline</h3>
+          <p>Both cores share one decoder, ALU, register file and memory wrapper. The pipeline runs with forwarding on or off, stalls one cycle on load-use and flushes on taken branches. Every retired instruction is compared with an independent Python model of the ISA.</p>
+          <div class="tags"><span>SystemVerilog</span><span>RISC-V</span><span>Icarus Verilog</span><span>Python</span></div>
+        </div>
+        <div class="metrics" style="margin-top:0">
+          <div><b data-count="149">149</b><span>simulations across 3 core configurations</span></div>
+          <div><b>13/13</b><span>injected RTL bugs caught by the regression</span></div>
+          <div><b><span data-count="26.6" data-dec="1">26.6</span>%</b><span>fewer cycles with forwarding on a compiled C workload</span></div>
+          <div><b>16</b><span>entry trace buffer that freezes on a stall or redirect</span></div>
+        </div>
       </div>
-      <div class="top"><h3>RV32I Processor</h3><span class="yr">2026</span></div>
-      <p>Single-cycle and five-stage SystemVerilog cores with a triggerable pipeline trace. Forwarding reduced the simulated C workload from 12,442 to 9,130 cycles with identical results.</p>
-      <div class="links"><a href="projects/rv32i/index.html">See test results →</a><a href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">GitHub →</a></div>
+      <div class="pipe" data-pipeline style="margin-top:26px" aria-label="Interactive five-stage pipeline diagram"></div>
+      <p class="cap">Try it: turn forwarding off and replay. The rules match my core: without forwarding, decode waits until the producer reaches writeback; with it, only a load-use costs a stall. A taken branch resolves in EX and flushes two instructions.</p>
+      <div class="card-links"><a href="projects/rv32i/">Case study →</a><a href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
+    <!-- Secure Gate -->
+    <article class="card" data-cat="rtl">
+      <div class="kicker"><b>Verification · capstone</b><span>Fall 2026</span></div>
+      <h3>Secure Gate: hardware trojan detection</h3>
+      <p>A layered cocotb testbench for a secure access-gate block, plus SystemVerilog assertions proved with SymbiYosys. It found every hidden mutant on both Icarus Verilog and Verilator.</p>
+      <div class="mutants" data-mutants aria-label="All 20 hidden mutants detected">
+        <div class="row"><span class="lbl">Standard</span><span class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="row"><span class="lbl">Hard</span><span class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="row"><span class="lbl">Very hard</span><span class="cells"><i></i><i></i><i></i><i></i></span></div>
+        <div class="sum">Hidden mutants detected: <b><span data-caught>0</span> / 20</b> · released: <b>7 / 7</b></div>
+      </div>
+      <div class="more" id="more-gate"><div><ul>
+        <li>Testbench layers: stimulus, driver, coverage model and scoreboard.</li>
+        <li>Proved the clean design with SymbiYosys using base case and induction.</li>
+        <li>Designed my own backdoor and used the formal counterexample trace to expose it.</li>
+        <li>Wrote the verification plan, coverage closure analysis and sign-off report.</li>
+      </ul></div></div>
+      <div class="tags"><span>cocotb</span><span>SVA</span><span>SymbiYosys</span><span>Verilator</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-gate"><span class="lbl">Details</span> <span class="arr">↓</span></button></div>
+    </article>
+
+    <!-- ALU / FIFO -->
+    <article class="card" data-cat="rtl">
+      <div class="kicker"><b>Verification</b><span>Fall 2026</span></div>
+      <h3>ALU and FIFO verification</h3>
+      <p>Verification plans and self-checking cocotb testbenches against golden models for an 8-bit ALU and an 8-deep synchronous FIFO. Both caught 8 of 8 released mutants.</p>
+      <svg class="flow-svg" viewBox="0 0 420 120" aria-hidden="true" style="margin-top:22px">
+        <rect class="box" x="4" y="40" width="88" height="40" rx="7"/><text x="48" y="64" text-anchor="middle">stimulus</text>
+        <rect class="box hot" x="166" y="40" width="88" height="40" rx="7"/><text x="210" y="64" text-anchor="middle">DUT</text>
+        <rect class="box" x="166" y="2" width="88" height="30" rx="7"/><text x="210" y="21" text-anchor="middle" class="s">golden model</text>
+        <rect class="box" x="328" y="40" width="88" height="40" rx="7"/><text x="372" y="64" text-anchor="middle">scoreboard</text>
+        <rect class="box" x="166" y="88" width="88" height="30" rx="7"/><text x="210" y="107" text-anchor="middle" class="s">coverage</text>
+        <path class="wire" d="M92 60h74M254 60h74M92 60c30 0 40-43 74-43M254 17c40 0 40 43 74 43M210 80v8"/>
+        <path class="dash" d="M92 60h74M254 60h74"/><path class="dash g" d="M92 60c30 0 40-43 74-43M254 17c40 0 40 43 74 43"/>
+      </svg>
+      <div class="more" id="more-alu"><div><ul>
+        <li>Plans covered features, coverpoints, crosses and a test matrix.</li>
+        <li>FIFO: driver, monitor and scoreboard with 1,000 cycles of seeded random traffic, plus full, empty, pointer wrap and reset corner cases.</li>
+        <li>ALU: an equal-operand sweep caught a carry bug that only showed up under specific inputs, which I confirmed in the waveforms.</li>
+      </ul></div></div>
+      <div class="tags"><span>cocotb</span><span>Python</span><span>SystemVerilog</span><span>Coverage</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-alu"><span class="lbl">Details</span> <span class="arr">↓</span></button></div>
+    </article>
+
+    <!-- SENTRY -->
+    <article class="card feature" id="sentry" data-cat="fw hw">
+      <div class="split">
+        <div>
+          <div class="kicker"><b>Firmware · PCB · Python</b><span>Jan 2026 – present</span></div>
+          <h3>SENTRY: network room monitor</h3>
+          <p>SENTRY watches the temperature and air in a network closet and reports which switch port it’s plugged into. If a room starts heating up, you can see how fast and trace the node back to its switch. I designed the hardware and wrote all of the firmware and hub software.</p>
+          <div class="metrics">
+            <div><b>3 s</b><span>MQTT telemetry with a retained Last Will</span></div>
+            <div><b>30 days</b><span>of history in flash with trend warnings</span></div>
+            <div><b>16</b><span>LVGL touchscreen pages</span></div>
+            <div><b>160 × 136</b><span>mm two-layer main board, 97 parts</span></div>
+          </div>
+          <div class="tags"><span>ESP32-S3</span><span>ESP-IDF</span><span>C</span><span>LVGL</span><span>MQTT</span><span>Fusion Electronics</span><span>Flask</span></div>
+          <div class="card-links"><a href="projects/sentry/">Case study →</a><a href="https://github.com/youssefamarir/sentry-prototype" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <div>
+          <svg class="flow-svg" viewBox="0 0 520 250" role="img" aria-label="Data flow: sensors to ESP32-S3 node, LLDP and CDP from the switch, MQTT to a Raspberry Pi hub with SQLite and dashboards">
+            <rect class="box" x="6" y="20" width="118" height="54" rx="8"/><text x="65" y="44" text-anchor="middle">BME688</text><text x="65" y="61" text-anchor="middle" class="s">I2C · temp, RH, gas</text>
+            <rect class="box" x="6" y="98" width="118" height="54" rx="8"/><text x="65" y="122" text-anchor="middle">MQ-2</text><text x="65" y="139" text-anchor="middle" class="s">ADC · smoke</text>
+            <rect class="box hot" x="186" y="52" width="140" height="70" rx="9"/><text x="256" y="80" text-anchor="middle">ESP32-S3 node</text><text x="256" y="98" text-anchor="middle" class="s">W5500 + Wi-Fi · LVGL</text>
+            <rect class="box" x="186" y="176" width="140" height="54" rx="8"/><text x="256" y="200" text-anchor="middle">Switch</text><text x="256" y="217" text-anchor="middle" class="s">LLDP / CDP / FDP</text>
+            <rect class="box" x="388" y="20" width="126" height="54" rx="8"/><text x="451" y="44" text-anchor="middle">Pi hub</text><text x="451" y="61" text-anchor="middle" class="s">Mosquitto · SQLite</text>
+            <rect class="box" x="388" y="110" width="126" height="54" rx="8"/><text x="451" y="134" text-anchor="middle">Dashboards</text><text x="451" y="151" text-anchor="middle" class="s">PyQt5 · Flask</text>
+            <path class="wire" d="M124 47h30c16 0 16 28 32 28M124 125h30c16 0 16-28 32-28M256 176v-54M326 72h30c16 0 16-25 32-25M451 74v36"/>
+            <path class="dash" d="M124 47h30c16 0 16 28 32 28M124 125h30c16 0 16-28 32-28"/>
+            <path class="dash b" d="M256 176v-54"/>
+            <path class="dash g" d="M326 72h30c16 0 16-25 32-25M451 74v36"/>
+            <text x="248" y="168" class="s" text-anchor="end">switch name, port, VLAN</text>
+            <text x="336" y="98" class="s">MQTT</text>
+          </svg>
+          <figure class="shot" data-zoom="img/sentry/dashboard.webp" data-caption="SENTRY web dashboard served by the node. Sample data."><img loading="lazy" src="img/sentry/dashboard.webp" width="2220" height="910" alt="SENTRY web dashboard with temperature, humidity, air quality, smoke, pressure and Wi-Fi cards"></figure>
+          <p class="cap">Node web dashboard · sample data · click to enlarge</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Net Ghost -->
+    <article class="card" data-cat="fw">
+      <div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
+      <h3>Net Ghost: handheld network tester</h3>
+      <p>A handheld diagnostics and passive analysis tool on an ESP32-S3 with W5500 Ethernet and a round touchscreen. It grew out of the SENTRY prototype board.</p>
+      <div class="thumb" data-zoom="img/netghost/web-gui.webp" data-caption="Net Ghost web interface served from the device"><img loading="lazy" src="img/netghost/web-gui.webp" width="1800" height="1278" alt="Net Ghost web interface"></div>
+      <div class="more" id="more-ng"><div><ul>
+        <li>Wired tests: link, DHCP, gateway, DNS and internet, plus switch and port discovery over LLDP, LLDP-MED, CDP and FDP.</li>
+        <li>Wi-Fi and BLE surveys, packet capture to PCAP and CSV for Wireshark, ping, traceroute, port checks and Wake-on-LAN.</li>
+        <li>Fixed a stack overflow in the HTTP task after large BLE scans by writing the JSON straight into a heap buffer.</li>
+      </ul></div></div>
+      <div class="tags"><span>ESP32-S3</span><span>ESP-IDF</span><span>LVGL</span><span>PCAP</span><span>BLE</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/">Case study →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
+    <!-- STM32 CAN -->
+    <article class="card" data-cat="fw">
+      <div class="kicker"><b>Firmware · RTOS</b><span>2026</span></div>
+      <h3>STM32 real-time CAN motor control</h3>
+      <p>Two STM32G474 boards send speed and direction commands to each other over CAN. I tested the command timeout on hardware to confirm the motor stops when messages stop arriving.</p>
+      <div class="can" data-can>
+        <svg viewBox="0 0 400 96" aria-hidden="true">
+          <rect class="box" x="2" y="24" width="72" height="48" rx="7" fill="#0d1112" stroke="#ffffff26"/><text x="38" y="52" text-anchor="middle" fill="#dfe3e0" font-size="11" font-family="JetBrains Mono, monospace">STM32 A</text>
+          <rect x="236" y="24" width="72" height="48" rx="7" fill="#0d1112" stroke="#ffffff26"/><text x="272" y="52" text-anchor="middle" fill="#dfe3e0" font-size="11" font-family="JetBrains Mono, monospace">STM32 B</text>
+          <path d="M74 42h162M74 54h162" stroke="#ffffff22"/>
+          <g id="frames" data-frames><rect class="fr" x="74" y="44" width="16" height="8" rx="2" fill="#ff763b"/><rect class="fr" x="74" y="44" width="16" height="8" rx="2" fill="#ff763b"/><rect class="fr" x="74" y="44" width="16" height="8" rx="2" fill="#ff763b"/></g>
+          <path d="M308 48h30" stroke="#ffffff22"/>
+          <g transform="translate(366 48)"><circle r="26" fill="#0d1112" stroke="#ffffff30"/><g data-rotor><path d="M0-20V20M-20 0H20" stroke="#ff763b" stroke-width="3" stroke-linecap="round"/></g><circle r="4" fill="#ff763b"/></g>
+        </svg>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><span data-state>Commands arriving · motor running</span><button type="button" class="chip" style="cursor:pointer">Disconnect CAN</button></div>
+      </div>
+      <div class="more" id="more-can"><div><ul>
+        <li>Interrupt-driven CAN reception with FreeRTOS tasks and queues.</li>
+        <li>ADC input for the speed setpoint and PWM output to the motor driver.</li>
+        <li>Command timeout checked on the bench: frames stop, the motor stops.</li>
+      </ul></div></div>
+      <div class="tags"><span>STM32</span><span>FreeRTOS</span><span>CAN</span><span>ADC</span><span>PWM</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-can"><span class="lbl">Details</span> <span class="arr">↓</span></button></div>
+    </article>
+
+    <!-- MSP430 -->
+    <article class="card feature" data-cat="fw hw">
+      <div class="split">
+        <div>
+          <div class="kicker"><b>Firmware · power · PCB</b><span>Aug – Dec 2025</span></div>
+          <h3>MSP430 ultrasonic range finder and boost converter boards</h3>
+          <p>A battery-powered range finder on an MSP430G2553. It times HC-SR04 echoes in 10 µs ticks and shows the distance in mm and inches on an I2C LCD. I picked the regulators, designed 3.3 V and 5 V boost converter boards, reflowed them and tested them under load.</p>
+          <div class="metrics">
+            <div><b>1.7 mm</b><span>per 10 µs timer tick</span></div>
+            <div><b>41 / 46 °C</b><span>junction temperature by hand calc at 150 mA</span></div>
+            <div><b>168 / 146 mV</b><span>ripple on the 3.3 V / 5 V prototypes</span></div>
+            <div><b>4</b><span>firmware bring-up stages</span></div>
+          </div>
+          <div class="tags"><span>MSP430</span><span>Embedded C</span><span>Fusion 360</span><span>Reflow</span><span>Oscilloscope</span></div>
+          <div class="card-links"><a href="projects/msp430/">Case study →</a><a href="https://github.com/youssefamarir/msp430-range-finder" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <div class="ranger" data-ranger>
+          <svg viewBox="0 0 500 120" aria-hidden="true">
+            <rect x="8" y="34" width="52" height="52" rx="6" fill="#10305a" stroke="#4a7bb8"/>
+            <circle cx="34" cy="48" r="9" fill="#0b0f14" stroke="#9aa"/><circle cx="34" cy="72" r="9" fill="#0b0f14" stroke="#9aa"/>
+            <g transform="translate(60 60)"><path class="wv" data-wave d="M0-14a20 20 0 010 28"/><path class="wv" data-wave d="M0-14a20 20 0 010 28"/><path class="wv" data-wave d="M0-14a20 20 0 010 28"/></g>
+            <rect data-wall x="300" y="18" width="10" height="84" rx="2" fill="#5b6461"/>
+            <text x="10" y="114" fill="#7a837f" font-size="10" font-family="JetBrains Mono, monospace">echo</text>
+            <rect data-pulse x="46" y="106" width="100" height="8" rx="1" fill="#ff763b"/>
+          </svg>
+          <div class="lcd" aria-live="polite">Junior Design</div>
+          <label class="sr" for="dist">Distance to target</label>
+          <input id="dist" type="range" min="20" max="4000" step="1" value="744">
+          <div class="read">
+            <div><small>ECHO</small><b data-o="us">0</b></div>
+            <div><small>10 µs TICKS</small><b data-o="ticks">0</b></div>
+            <div><small>DISPLAYED</small><b data-o="mm">0</b></div>
+          </div>
+          <p class="cap">Drag the slider to move the target. The reading steps in 1.7 mm increments, the same math as my firmware (speed of sound 343 m/s).</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head"><div><div class="eyebrow">Background</div><h2 class="sec">Experience and education</h2></div><span class="section-index" aria-hidden="true">02 / EXPERIENCE</span></div>
+  <div class="timeline">
+    <span class="fill" aria-hidden="true"></span>
+    <div class="tl"><div class="when">2026 – present</div><h3>M.S. Computer Engineering, VLSI track</h3><div class="where">University of Central Florida</div></div>
+    <div class="tl"><div class="when">Graduated Dec 2026 · GPA 3.75</div><h3>B.S. Computer Engineering</h3><div class="where">University of Central Florida</div>
+      <p>Coursework: Digital System Verification and Validation, Embedded Systems, Digital Systems (FPGA/VHDL), Computer Architecture, Operating Systems, Electronics I, Signals and Systems.</p></div>
+    <div class="tl"><div class="when">Aug 2022 – present</div><h3>IT Field Support Specialist</h3><div class="where">Westgate Resorts · Orlando, FL</div>
+      <ul>
+        <li>Replaced the network infrastructure for an entire building, including switches, uplinks and cabling. Configured VLANs, trunks and access ports on Cisco and Ruckus ICX switches.</li>
+        <li>Trace point-of-sale and payment terminal faults to cabling, wireless access points or serial interfaces.</li>
+        <li>Recognized in writing by three managers for my support work.</li>
+      </ul></div>
+    <div class="tl"><div class="when">2023 · GPA 3.85</div><h3>A.S. Computer Engineering</h3><div class="where">Valencia College</div></div>
+    <div class="tl"><div class="when">Jul 2020 – Aug 2022</div><h3>IT Inventory Asset Management</h3><div class="where">Westgate Resorts · Orlando, FL</div>
+      <p>Tracked company IT hardware from receiving through deployment and retirement, then moved into field support.</p></div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="section-head"><div><div class="eyebrow">Toolbox</div>
-  <h2 class="sec">Skills</h2></div><span class="section-index" aria-hidden="true">02 / SKILLS</span></div>
-  <div class="chips">
-    <span class="chip">Embedded C</span><span class="chip">C++</span><span class="chip">Python</span>
-    <span class="chip">FreeRTOS</span><span class="chip">STM32</span><span class="chip">ESP32-S3</span>
-    <span class="chip">MSP430</span><span class="chip">I2C / SPI / UART</span><span class="chip">CAN bus</span>
-    <span class="chip">Ethernet / MQTT</span><span class="chip">PCB design</span><span class="chip">Board bring-up</span>
-    <span class="chip">Oscilloscope</span><span class="chip">Digital multimeter</span><span class="chip">Bench power supply</span><span class="chip">Logic analyzer</span><span class="chip">PlatformIO</span><span class="chip">ESP-IDF</span>
+  <div class="section-head"><div><div class="eyebrow">Toolbox</div><h2 class="sec">Skills</h2></div><span class="section-index" aria-hidden="true">03 / SKILLS</span></div>
+  <div class="skill-groups">
+    <div class="skill-group"><h3>RTL and verification</h3><div class="chips"><span class="chip">SystemVerilog</span><span class="chip">VHDL</span><span class="chip">cocotb</span><span class="chip">SystemVerilog Assertions</span><span class="chip">SymbiYosys</span><span class="chip">Icarus Verilog</span><span class="chip">Verilator</span><span class="chip">Vivado</span><span class="chip">Functional coverage</span></div></div>
+    <div class="skill-group"><h3>Firmware</h3><div class="chips"><span class="chip">Embedded C</span><span class="chip">C++</span><span class="chip">FreeRTOS</span><span class="chip">ESP-IDF</span><span class="chip">LVGL</span><span class="chip">STM32CubeIDE</span><span class="chip">PlatformIO</span><span class="chip">Python</span></div></div>
+    <div class="skill-group"><h3>Hardware and lab</h3><div class="chips"><span class="chip">STM32</span><span class="chip">ESP32-S3</span><span class="chip">MSP430</span><span class="chip">PCB design</span><span class="chip">Board bring-up</span><span class="chip">Reflow soldering</span><span class="chip">Oscilloscope</span><span class="chip">Logic analyzer</span></div></div>
+    <div class="skill-group"><h3>Interfaces and networking</h3><div class="chips"><span class="chip">I2C</span><span class="chip">SPI</span><span class="chip">UART</span><span class="chip">CAN</span><span class="chip">Ethernet</span><span class="chip">MQTT</span><span class="chip">LLDP / CDP</span><span class="chip">VLANs</span><span class="chip">Git</span><span class="chip">Linux</span></div></div>
   </div>
-<div class="career"><h3>Westgate Resorts · Orlando</h3><p>I started in IT inventory in 2020 and moved into field support in 2022. I’ve replaced a building’s network infrastructure, configured Cisco and Ruckus switches and diagnosed serial interface faults on payment equipment.</p></div>
 </section>
 
 <section id="contact" class="contact">
-<div class="contact-inner">
-  <div class="eyebrow" style="justify-content:center">Get in touch</div>
-  <h2>Let's <span class="grad">build something</span>.</h2>
-  <p>Open to embedded, firmware, and systems roles. Open to relocation.</p>
-  <div class="btns">
-    <a class="btn primary" href="mailto:youssefamarir@gmail.com">Email me</a>
-    <a class="btn ghost" href="https://www.linkedin.com/in/youssef-amarir-15b8a81a0" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn ghost" href="https://github.com/youssefamarir" target="_blank" rel="noopener">GitHub</a>
+  <div class="contact-inner">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Let’s <span>build something</span>.</h2>
+    <p>I’m looking for FPGA, digital design, design verification and embedded firmware roles, and I’m open to relocating.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:youssefamarir@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/youssef-amarir-15b8a81a0" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/youssefamarir" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
-</div>
 </section>
 
 <footer>
@@ -249,425 +301,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
   <span>Orlando, FL · <a href="mailto:youssefamarir@gmail.com">youssefamarir@gmail.com</a></span>
 </footer>
 
-<script>
-(() => {
-  const root = document.documentElement;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const toggle = document.querySelector('.motion-toggle');
-  let paused = reduced.matches;
-  let visible = !document.hidden;
-  let boardVisible = true;
-  let frame = 0;
-  let elapsed = 0;
-  let last = 0;
-  let scrollPending = false;
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0, down: false, start: 0, angle: 0 };
-  const pcb = document.getElementById('pcb');
-  const circuit = document.getElementById('circuit-background');
-  const boardCtx = pcb.getContext('2d');
-  const circuitCtx = circuit.getContext('2d');
-  const art = document.querySelector('.hero-art');
-  const progress = document.querySelector('.page-progress');
-  const dimensions = { w: 0, h: 0, bw: 0, bh: 0, ratio: 1 };
-  let routes = [];
-  let faces = [];
-  let lastBackground = -100;
-
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  if ('IntersectionObserver' in window) {
-    root.classList.add('js');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: .08 });
-    document.querySelectorAll('.section-head, .card, .chips, .contact-inner').forEach((element, index) => {
-      element.classList.add('reveal');
-      element.style.setProperty('--delay', element.matches('.card') ? `${index % 2 * 75}ms` : '0ms');
-      observer.observe(element);
-    });
-    const boardObserver = new IntersectionObserver(entries => {
-      boardVisible = entries[0].isIntersecting;
-      schedule();
-    }, { rootMargin: '50px' });
-    boardObserver.observe(art);
-  }
-
-  function updateScroll() {
-    const total = root.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${total > 0 ? window.scrollY / total : 0})`;
-    const marker = window.scrollY + window.innerHeight * .38;
-    let active = '';
-    document.querySelectorAll('section[id]').forEach(section => {
-      if (section.offsetTop <= marker) active = section.id;
-    });
-    document.querySelectorAll('.nav ul a').forEach(link => {
-      const current = link.hash === `#${active}`;
-      link.classList.toggle('active', current);
-      if (current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    scrollPending = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!scrollPending) {
-      scrollPending = true;
-      requestAnimationFrame(updateScroll);
-    }
-  }, { passive: true });
-
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('pointermove', event => {
-      if (paused || event.pointerType !== 'mouse') return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-    }, { passive: true });
-  });
-
-  function random(seed) {
-    let value = seed;
-    return () => {
-      value = (value * 1664525 + 1013904223) >>> 0;
-      return value / 4294967296;
-    };
-  }
-
-  function resize() {
-    dimensions.w = window.innerWidth;
-    dimensions.h = window.innerHeight;
-    const rect = art.getBoundingClientRect();
-    dimensions.bw = rect.width;
-    dimensions.bh = rect.height;
-    dimensions.ratio = Math.min(window.devicePixelRatio || 1, 2);
-    [[circuit, dimensions.w, dimensions.h], [pcb, dimensions.bw, dimensions.bh]].forEach(([canvas, w, h]) => {
-      canvas.width = Math.round(w * dimensions.ratio);
-      canvas.height = Math.round(h * dimensions.ratio);
-    });
-    const rng = random(127);
-    const grid = 34;
-    routes = Array.from({ length: dimensions.w < 720 ? 12 : 22 }, (_, index) => {
-      let x = Math.round(rng() * dimensions.w / grid) * grid;
-      let y = Math.round(rng() * dimensions.h / grid) * grid;
-      const points = [[x, y]];
-      let length = 0;
-      for (let i = 0; i < 3 + index % 3; i++) {
-        const step = (1 + Math.floor(rng() * 4)) * grid;
-        if (i % 2) x += (rng() > .5 ? 1 : -1) * step;
-        else y += (rng() > .5 ? 1 : -1) * step;
-        points.push([x, y]);
-        length += step;
-      }
-      return { points, length, offset: rng() * 1000, speed: 10 + rng() * 12 };
-    });
-    drawBackground(elapsed);
-    drawBoard(elapsed);
-    updateScroll();
-  }
-
-  function drawBackground(time) {
-    const ctx = circuitCtx;
-    if (!ctx) return;
-    const { w, h, ratio } = dimensions;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    ctx.lineWidth = .7;
-    routes.forEach((route, index) => {
-      ctx.strokeStyle = index % 4 === 0 ? '#91624445' : '#607b6936';
-      ctx.beginPath();
-      route.points.forEach((point, i) => { if (!i) ctx.moveTo(...point); else ctx.lineTo(...point); });
-      ctx.stroke();
-      const tail = route.points[route.points.length - 1];
-      ctx.beginPath();
-      ctx.arc(tail[0], tail[1], 2.5, 0, Math.PI * 2);
-      ctx.stroke();
-      let distance = (time * route.speed + route.offset) % route.length;
-      for (let i = 1; i < route.points.length; i++) {
-        const a = route.points[i - 1];
-        const b = route.points[i];
-        const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        if (distance <= length) {
-          const amount = distance / length;
-          const x = a[0] + (b[0] - a[0]) * amount;
-          const y = a[1] + (b[1] - a[1]) * amount;
-          const glow = ctx.createRadialGradient(x, y, 0, x, y, 15);
-          glow.addColorStop(0, '#ff863e25');
-          glow.addColorStop(1, '#ff863e00');
-          ctx.fillStyle = glow;
-          ctx.fillRect(x - 15, y - 15, 30, 30);
-          ctx.fillStyle = '#e496624e';
-          ctx.beginPath();
-          ctx.arc(x, y, 1.3, 0, Math.PI * 2);
-          ctx.fill();
-          break;
-        }
-        distance -= length;
-      }
-    });
-  }
-
-  let rotation;
-  function project(point) {
-    let [x, y, z] = point;
-    const [cx, sx, cy, sy, cz, sz, scale] = rotation;
-    const y1 = y * cx - z * sx;
-    const z1 = y * sx + z * cx;
-    const x2 = x * cy + z1 * sy;
-    const z2 = -x * sy + z1 * cy;
-    const x3 = x2 * cz - y1 * sz;
-    const y3 = x2 * sz + y1 * cz;
-    const perspective = 720 / (720 - z2);
-    return [dimensions.bw / 2 + x3 * scale * perspective, dimensions.bh * .47 + y3 * scale * perspective, z2];
-  }
-
-  function polygon(points, fill, stroke = null, width = .7) {
-    const vertices = points.map(project);
-    faces.push({ kind: 'poly', vertices, depth: vertices.reduce((sum, point) => sum + point[2], 0) / vertices.length, fill, stroke, width });
-  }
-
-  function path(points, stroke, width = .8, glow = false) {
-    const vertices = points.map(project);
-    faces.push({ kind: 'line', vertices, depth: vertices.reduce((sum, point) => sum + point[2], 0) / vertices.length + .01, stroke, width, glow });
-  }
-
-  function box(x, y, w, h, z, depth, top, side) {
-    const a = [x, y, z], b = [x + w, y, z], c = [x + w, y + h, z], d = [x, y + h, z];
-    const aa = [x, y, z + depth], bb = [x + w, y, z + depth], cc = [x + w, y + h, z + depth], dd = [x, y + h, z + depth];
-    polygon([a, d, c, b], side);
-    polygon([a, b, bb, aa], side);
-    polygon([b, c, cc, bb], side);
-    polygon([c, d, dd, cc], side);
-    polygon([d, a, aa, dd], side);
-    polygon([aa, bb, cc, dd], top, '#ffffff0b', .5);
-  }
-
-  function circle(x, y, r, z, fill, stroke = null, width = .7) {
-    polygon(Array.from({ length: 20 }, (_, i) => [x + Math.cos(i / 20 * Math.PI * 2) * r, y + Math.sin(i / 20 * Math.PI * 2) * r, z]), fill, stroke, width);
-  }
-
-  function label(text, x, y, z, size, color, reverse = false) {
-    const center = project([x, y, z]);
-    const right = project([x + (reverse ? -10 : 10), y, z]);
-    const down = project([x, y + 10, z]);
-    faces.push({ kind: 'text', depth: center[2] + .03, center, right, down, text, size, color });
-  }
-
-  function drawBoard(time) {
-    const ctx = boardCtx;
-    if (!ctx || !dimensions.bw) return;
-    const rx = .52 + Math.sin(time * .2) * .10 + pointer.y * .09;
-    const ry = -.35 + time * .175 + pointer.x * .14 + pointer.angle;
-    const rz = -.26 + Math.sin(time * .16) * .065;
-    const scale = Math.min(dimensions.bw / 330, dimensions.bh / 360);
-    rotation = [Math.cos(rx), Math.sin(rx), Math.cos(ry), Math.sin(ry), Math.cos(rz), Math.sin(rz), scale];
-    ctx.setTransform(dimensions.ratio, 0, 0, dimensions.ratio, 0, 0);
-    ctx.clearRect(0, 0, dimensions.bw, dimensions.bh);
-    ctx.save();
-    ctx.translate(dimensions.bw / 2, dimensions.bh * .71);
-    ctx.scale(1, .2);
-    const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, dimensions.bw * .35);
-    shadow.addColorStop(0, '#00000099');
-    shadow.addColorStop(1, '#00000000');
-    ctx.fillStyle = shadow;
-    ctx.fillRect(-dimensions.bw / 2, -dimensions.bw / 2, dimensions.bw, dimensions.bw);
-    ctx.restore();
-    faces = [];
-    const outline = [[-130,-94], [130,-94], [137,-87], [137,87], [130,94], [-130,94], [-137,87], [-137,-87]];
-    polygon(outline.map(([x,y]) => [x,y,3]), '#173d34', '#688e633d');
-    polygon(outline.map(([x,y]) => [x,y,-3]), '#112b25', '#688e6328');
-    outline.forEach(([x,y], i) => {
-      const next = outline[(i+1) % outline.length];
-      polygon([[x,y,-3], [...next,-3], [...next,3], [x,y,3]], i % 2 ? '#1a2e25' : '#284330');
-    });
-    const baseCount = faces.length;
-    const frontVisible = Math.cos(rx) * Math.cos(ry) > 0;
-    if (frontVisible) {
-      for (let i = 0; i < 11; i++) {
-        const y = -63 + i * 12;
-        const bend = -57 - i * 2;
-        const route = [[-119,y,3.3], [bend,y,3.3], [bend+18,y+(i<5 ? 15 : -15),3.3], [-32,y+(i<5 ? 15 : -15),3.3]];
-        path(route, '#82a56855', .8);
-        path([[33,y,3.3], [67,y,3.3], [83,y+(i<5?-16:16),3.3], [119,y+(i<5?-16:16),3.3]], '#82a56855', .8);
-        circle(bend,y,1.6,3.4,'#b6ad69');
-        if (i % 3 === 1) {
-          const amount = (time * .3 + i * .19) % 1;
-          const x = -119 + amount * 80;
-          path([[x-4,y,3.5],[x+2,y,3.5]],'#ffc487',1.4,true);
-        }
-      }
-      path([[-126,-82,3.3],[-55,-82,3.3],[-42,-69,3.3],[-42,63,3.3],[-31,75,3.3],[99,75,3.3]], '#b79d5355', 1);
-      path([[107,-81,3.3],[73,-81,3.3],[60,-68,3.3],[60,59,3.3],[102,59,3.3]], '#b79d5355', 1);
-      [[-126,-83],[126,-83],[-126,83],[126,83]].forEach(([x,y]) => {
-        circle(x,y,5.5,3.4,'#b7a46b');
-        circle(x,y,3.2,3.5,'#080e0d');
-      });
-      box(-31,-31,62,62,4,9,'#20282b','#0d1215');
-      box(-28,-28,56,56,13,1,'#2a3336','#121a1c');
-      circle(-22,-22,1.5,14.1,'#9ea39a');
-      label('MCU',1,-3,14.3,9,'#e1ded0');
-      label('C / C++',1,9,14.3,4.3,'#a4aaa3');
-      for (let i=0;i<8;i++) {
-        const p = -23+i*6.6;
-        box(p,-40,3.3,9,4.3,1.8,'#b4b79b','#565c4b');
-        box(p,31,3.3,9,4.3,1.8,'#b4b79b','#565c4b');
-        box(-40,p,9,3.3,4.3,1.8,'#b4b79b','#565c4b');
-        box(31,p,9,3.3,4.3,1.8,'#b4b79b','#565c4b');
-      }
-      box(-100,-65,43,42,4,9,'#929c97','#424d4b');
-      box(-98,-63,39,38,13,1,'#a3ada7','#59615c');
-      label('RF',-78,-46,14.2,6,'#46534c');
-      label('2.4 GHz',-78,-36,14.2,3.5,'#46534c');
-      box(-99,25,32,24,4,7,'#242c2c','#0e1514');
-      for(let i=0;i<4;i++) {
-        box(-104,28+i*5,5,2,4,2,'#b8baa2','#6a705a');
-        box(-67,28+i*5,5,2,4,2,'#b8baa2','#6a705a');
-      }
-      label('FLASH',-83,38,11.3,4,'#b5bcb1');
-      box(73,-59,31,24,4,8,'#323a37','#151d18');
-      box(77,-55,23,16,12,1,'#526055','#293c2a');
-      for (let i=0;i<3;i++) {
-        box(73,-18+i*17,14,6,4,3,'#c0b898','#757660');
-        box(75,-18+i*17,10,6,7,1,'#4d5148','#30382e');
-      }
-      box(91,27,13,12,4,6,'#a3a79a','#444f41');
-      circle(97.5,33,4,10.2,'#677063');
-      for(let i=0;i<12;i++) {
-        const x = -100+i*18;
-        box(x,-84,11,10,3.5,8,'#202c25','#0b1712');
-        box(x+3,-81,4,4,11.5,4,'#d3ae65','#82672f');
-        box(x,74,11,10,3.5,8,'#202c25','#0b1712');
-        box(x+3,77,4,4,11.5,4,'#d3ae65','#82672f');
-      }
-      box(-15,74,30,24,4,10,'#b2bcb7','#59655e');
-      polygon([[-12,98,6],[12,98,6],[12,98,11],[-12,98,11]],'#111b19','#758478');
-      box(-11,96,22,2,6,1,'#c6a96e','#746342');
-      box(48,49,10,6,4,3,'#234b31','#132b1c');
-      circle(53,52,2,7.2,Math.sin(time*3)>.2?'#a2f9ad':'#3c8957');
-      box(-56,50,10,6,4,3,'#784322','#3c271b');
-      circle(-51,53,2,7.2,Math.sin(time*2.2)>.3?'#ffb166':'#9f5731');
-      label('YOUSSEF',0,-60,3.8,7,'#cfdbbf');
-      label('EMBEDDED SYSTEMS',0,61,3.8,4.6,'#a2b697');
-      label('REV. 01',100,52,3.8,3.7,'#a2b697');
-      label('3V3',-118,65,3.8,3.8,'#a2b697');
-    } else {
-      for (let i=0;i<10;i++) {
-        const y=-66+i*14;
-        path([[-117,y,-3.3],[-69,y,-3.3],[-48,y+13,-3.3],[43,y+13,-3.3],[58,y,-3.3],[116,y,-3.3]],'#82a56844',.8);
-        circle(-48,y+13,1.7,-3.4,'#9c9b61');
-        circle(58,y,1.7,-3.4,'#9c9b61');
-      }
-      label('DESIGNED TO BUILD',0,-10,-3.7,7,'#a9bea1',true);
-      label('HARDWARE + FIRMWARE',0,7,-3.7,4.7,'#849c7c',true);
-      [[-126,-83],[126,-83],[-126,83],[126,83]].forEach(([x,y])=>{
-        circle(x,y,5.5,-3.4,'#ae9b63');
-        circle(x,y,3.2,-3.5,'#080e0d');
-      });
-      for(let i=0;i<12;i++) {
-        circle(-96+i*18,-79,2.6,-3.4,'#ae9b63');
-        circle(-96+i*18,79,2.6,-3.4,'#ae9b63');
-      }
-    }
-    faces.forEach((face,index) => { face.layer = index < baseCount ? 0 : 1; });
-    faces.sort((a,b) => a.layer-b.layer || a.depth-b.depth);
-    faces.forEach(face => {
-      ctx.save();
-      if(face.kind==='text') {
-        const { center: c, right: r, down: d }=face;
-        ctx.transform((r[0]-c[0])/10,(r[1]-c[1])/10,(d[0]-c[0])/10,(d[1]-c[1])/10,c[0],c[1]);
-        ctx.font=`500 ${face.size}px monospace`;
-        ctx.textAlign='center';
-        ctx.textBaseline='middle';
-        ctx.fillStyle=face.color;
-        ctx.fillText(face.text,0,0);
-      } else {
-        ctx.beginPath();
-        face.vertices.forEach(([x,y],i)=>{if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
-        if(face.kind==='poly')ctx.closePath();
-        if(face.fill){ctx.fillStyle=face.fill;ctx.fill()}
-        if(face.stroke){
-          ctx.strokeStyle=face.stroke;
-          ctx.lineWidth=face.width;
-          ctx.lineJoin='round';
-          if(face.glow){ctx.shadowBlur=8;ctx.shadowColor='#ffab66'}
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-    });
-  }
-
-  function schedule() {
-    if (!frame && !paused && visible && boardCtx && circuitCtx) frame = requestAnimationFrame(animate);
-  }
-
-  function animate(now) {
-    frame = 0;
-    if (paused || !visible) { last = 0; return; }
-    const delta = last ? Math.min((now-last)/1000,.05) : 0;
-    last = now;
-    elapsed += delta;
-    pointer.x += (pointer.tx-pointer.x)*.06;
-    pointer.y += (pointer.ty-pointer.y)*.06;
-    if (boardVisible) drawBoard(elapsed);
-    if (elapsed-lastBackground>1/24) {
-      drawBackground(elapsed);
-      lastBackground=elapsed;
-    }
-    schedule();
-  }
-
-  function setPaused(value) {
-    paused = value;
-    root.classList.toggle('motion-paused',paused);
-    toggle.setAttribute('aria-pressed',String(paused));
-    toggle.setAttribute('aria-label',paused?'Play animations':'Pause animations');
-    toggle.title=paused?'Play animations':'Pause animations';
-    if(paused){cancelAnimationFrame(frame);frame=0;last=0}
-    else schedule();
-  }
-
-  if (boardCtx && circuitCtx) {
-    toggle.hidden=false;
-    toggle.addEventListener('click',()=>setPaused(!paused));
-    reduced.addEventListener('change',event=>setPaused(event.matches));
-    document.addEventListener('visibilitychange',()=>{
-      visible=!document.hidden;
-      if(!visible){cancelAnimationFrame(frame);frame=0;last=0}
-      else schedule();
-    });
-    pcb.addEventListener('pointermove',event=>{
-      if(paused||event.pointerType!=='mouse')return;
-      const rect=pcb.getBoundingClientRect();
-      pointer.tx=(event.clientX-rect.left)/rect.width-.5;
-      pointer.ty=(event.clientY-rect.top)/rect.height-.5;
-      if(pointer.down){pointer.angle+=(event.clientX-pointer.start)*.008;pointer.start=event.clientX}
-    },{passive:true});
-    pcb.addEventListener('pointerdown',event=>{
-      if(paused||event.pointerType!=='mouse')return;
-      pointer.down=true;pointer.start=event.clientX;pcb.setPointerCapture(event.pointerId);
-    });
-    const release=()=>{pointer.down=false;pointer.tx=0;pointer.ty=0};
-    pcb.addEventListener('pointerup',release);
-    pcb.addEventListener('pointercancel',release);
-    pcb.addEventListener('pointerleave',()=>{if(!pointer.down)release()});
-    let resizeFrame;
-    window.addEventListener('resize',()=>{
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame=requestAnimationFrame(resize);
-    },{passive:true});
-    resize();
-    setPaused(paused);
-  }
-  updateScroll();
-})();
-
-</script>
+<script src="assets/main.js?v=3"></script>
+<script src="assets/pipeline.js?v=3"></script>
 </body>
 </html>
-
-
