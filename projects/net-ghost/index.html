@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Net Ghost | Youssef Amarir</title>
+<meta name="description" content="Handheld ESP32-S3 network tester: wired diagnostics, switch discovery, Wi-Fi and BLE surveys, and PCAP capture.">
+<meta property="og:title" content="Net Ghost | Youssef Amarir">
+<meta property="og:description" content="Handheld ESP32-S3 network tester: wired diagnostics, switch discovery, Wi-Fi and BLE surveys, and PCAP capture.">
+<meta property="og:image" content="https://youssefamarir.github.io/img/og.png">
+<meta name="theme-color" content="#090b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090b0c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23ff763b' stroke-width='2'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23ff763b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body class="pj">
+<canvas id="circuit-background" aria-hidden="true"></canvas>
+<div class="page-progress" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a href="../../" class="brand">youssef<b>.</b>amarir</a>
+    <ul>
+      <li><a href="../../#projects">Projects</a></li>
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#skills">Skills</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="cta" href="../../Youssef_Amarir_Resume.pdf?v=bw2" target="_blank" rel="noopener">Resume ↓</a>
+      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="pj-hero">
+  <a class="crumb" href="../../#projects">← All projects</a>
+  <div class="eyebrow">Firmware · networking · 2026</div>
+  <h1>Net Ghost</h1>
+  <p class="lead">A handheld network tester on an ESP32-S3 with W5500 Ethernet and a round touchscreen. It identifies the switch port it’s plugged into, tests connectivity, checks for common misconfigurations and records traffic for Wireshark. It grew out of the SENTRY prototype board and shares its firmware base.</p>
+  <div class="tags"><span>ESP32-S3</span><span>ESP-IDF 5.5</span><span>C</span><span>LVGL 8.4</span><span>W5500</span><span>BLE</span><span>PCAP</span></div>
+  <div class="btns"><a class="btn primary" href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">Source and releases ↗</a><a class="btn ghost" href="https://github.com/youssefamarir/net-ghost/blob/main/VALIDATION.md" target="_blank" rel="noopener">Validation record</a></div>
+</header>
+
+<section style="padding-top:40px">
+  <div class="kpis">
+    <div><b>4</b><span>discovery protocols: LLDP, LLDP-MED, CDP, FDP</span></div>
+    <div><b>3</b><span>interfaces: round touchscreen, web dashboard, Bluetooth GUI</span></div>
+    <div><b data-count="189">189</b><span>packet records in a 5 s Wi-Fi capture test</span></div>
+    <div><b>v2.2.1</b><span>installed and read-back verified on the device</span></div>
+  </div>
+  <figure class="fig dark"><img src="../../img/netghost/web-gui.webp" data-zoom="../../img/netghost/web-gui.webp" width="1800" height="1278" alt="Net Ghost web interface with AutoTest, tools and device tabs"><figcaption>The web interface served from the tester. Results also show on the round screen.</figcaption></figure>
+</section>
+
+<section>
+  <h2>What it does</h2>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Area</th><th>Capabilities</th></tr></thead>
+    <tbody>
+      <tr><td>Wired diagnostics</td><td>Link, DHCP, gateway, DNS and internet AutoTest, static addressing, live port statistics, port LED blink</td></tr>
+      <tr><td>Switch discovery</td><td>Switch name, port, management IP, VLANs, model and advertised PoE information</td></tr>
+      <tr><td>Wi-Fi</td><td>SSID, BSSID, RSSI, security, channel load, AP survey logs and bounded passive PCAP recording</td></tr>
+      <tr><td>BLE</td><td>Eight-second passive advertisement scan, up to 20 devices, CSV export</td></tr>
+      <tr><td>Network tools</td><td>Ping, traceroute, DNS, TCP port checks, host inventory, Wake-on-LAN and bufferbloat sampling</td></tr>
+      <tr><td>Switch configuration</td><td>SSH VLAN configuration for Ruckus ICX with a command preview and confirmation step</td></tr>
+      <tr><td>Environment</td><td>BME688 temperature, humidity, pressure and raw gas resistance</td></tr>
+    </tbody>
+  </table></div>
+  <div class="gallery" style="--cols:3;--ar:820/1100">
+    <figure class="fig dark"><img loading="lazy" src="../../img/netghost/port.webp" data-zoom="../../img/netghost/port.webp" alt="Net Ghost mobile view: port and link tests"><figcaption>Port and link tests</figcaption></figure>
+    <figure class="fig dark"><img loading="lazy" src="../../img/netghost/tools.webp" data-zoom="../../img/netghost/tools.webp" alt="Net Ghost mobile view: network tools"><figcaption>Network tools</figcaption></figure>
+    <figure class="fig dark"><img loading="lazy" src="../../img/netghost/device.webp" data-zoom="../../img/netghost/device.webp" alt="Net Ghost mobile view: device status"><figcaption>Device status</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>A bug worth mentioning</h2>
+  <div class="prose">
+    <p>Version 2.2.0 crashed the HTTP task after a large BLE scan. The handler built the JSON for the full result list in a 3.5 KB local array, which overflowed the task’s stack. In 2.2.1 I serialize the BLE results straight into the heap response buffer. Repeated scan-then-dashboard cycles now pass all five HTTP checks without a reboot, and BME688 sampling keeps running.</p>
+    <p>Release images are hash-checked and read back after flashing. The installer matches the USB serial of the target, saves a full 16 MB backup first and verifies every written image.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Tested, and not yet tested</h2>
+  <div class="two">
+    <div class="prose"><p><b>Checked on the device</b></p><ul>
+      <li>Display start-up at 40 MHz SPI with DMA, W5500 bring-up</li>
+      <li>BME688 detection and live readings</li>
+      <li>AP survey CSV, Wi-Fi PCAP recording and download</li>
+      <li>Repeated BLE scans followed by HTTP checks</li>
+      <li>Bad file paths and unsupported commands return HTTP 400</li>
+    </ul></div>
+    <div class="prose"><p><b>Still needs a connected switch</b></p><ul>
+      <li>Live Ethernet packet capture</li>
+      <li>SSH VLAN changes on Ruckus ICX / FastIron</li>
+      <li>Touchscreen tap testing and Bluetooth GUI pairing</li>
+    </ul>
+    <p class="note">Wi-Fi is 2.4 GHz only. Captures use 512-byte snapshots and a 2 MB file cap. Ethernet sees frames delivered to its own port, not the whole switched network.</p></div>
+  </div>
+  <div class="next-proj"><a href="../sentry/">← Previous<b>SENTRY</b></a><a href="../msp430/" style="text-align:right">Next →<b>MSP430 range finder</b></a></div>
+</section>
+
+<footer>
+  <span>© <span id="yr"></span> Youssef Amarir</span>
+  <span>Orlando, FL · <a href="mailto:youssefamarir@gmail.com">youssefamarir@gmail.com</a></span>
+</footer>
+<script src="../../assets/main.js?v=3"></script>
+
+</body>
+</html>

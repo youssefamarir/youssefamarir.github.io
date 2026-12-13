@@ -1,62 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Youssef Amarir’s SystemVerilog RISC-V core, pipeline verification, and measured forwarding results.">
-  <title>RV32I Processor | Youssef Amarir</title>
-  <style>
-    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; color: #eef0eb; background: #121513; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    main { max-width: 960px; margin: auto; padding: 32px clamp(16px, 5vw, 48px) 64px; }
-    nav { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 46px; }
-    a { color: #ffab83; text-underline-offset: 4px; }
-    h1 { margin: 0 0 16px; font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.07; letter-spacing: -.055em; }
-    h2 { margin-top: 44px; font-size: 1.35rem; }
-    p, figcaption { line-height: 1.65; max-width: 75ch; }
-    p, figcaption { color: #c3cbc4; }
-    img { width: 100%; height: auto; display: block; }
-    figure { margin: 24px 0; }
-    figure img { border-radius: 8px; }
-    figcaption { margin-top: 9px; font-size: .925rem; }
-    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
-    dl div { padding: 14px; border: 1px solid #414b44; border-radius: 8px; }
-    dt { font-size: .9rem; color: #c3cbc4; }
-    dd { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RV32I Processor | Youssef Amarir</title>
+<meta name="description" content="Single-cycle and five-stage RISC-V cores in SystemVerilog, verified against a Python ISA model, with an interactive pipeline walkthrough.">
+<meta property="og:title" content="RV32I Processor | Youssef Amarir">
+<meta property="og:description" content="Single-cycle and five-stage RISC-V cores in SystemVerilog, verified against a Python ISA model, with an interactive pipeline walkthrough.">
+<meta property="og:image" content="https://youssefamarir.github.io/img/og.png">
+<meta name="theme-color" content="#090b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090b0c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23ff763b' stroke-width='2'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23ff763b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=3">
 </head>
-<body>
-<main>
-  <nav aria-label="Project navigation">
-    <a href="../../#projects">← Projects</a>
-    <a href="https://github.com/youssefamarir/rv32i-core">Source and tests on GitHub ↗</a>
-  </nav>
-  <h1>RV32I Processor</h1>
-  <p>A single-cycle core and a five-stage pipeline share a SystemVerilog instruction decoder, memory system, and retirement interface. A 16-entry trace buffer freezes after a configurable number of cycles following a stall or redirect.</p>
-  <figure>
-    <img src="datapath.svg" alt="Pipeline datapath with fetch, decode, execute, memory, and writeback stages, bypass paths, and trace buffer">
-    <figcaption>The bypass paths feed execute from the two older stages. Trace capture records stage PCs and control decisions.</figcaption>
-  </figure>
-  <h2>Simulation results</h2>
-  <dl>
-    <div><dt>Programs</dt><dd>48</dd></div>
-    <div><dt>Simulation runs</dt><dd>149</dd></div>
-    <div><dt>Compared events</dt><dd>38,109</dd></div>
-    <div><dt>C workload cycle reduction</dt><dd>26.6%</dd></div>
-  </dl>
-  <p>The same compiled C program took 12,442 cycles without forwarding and 9,130 with it. Both modes retired 7,301 instructions with matching architectural results. The regression compared all three core configurations to a separate Python ISA model.</p>
-  <h2>Load-to-use stall</h2>
-  <figure>
-    <a href="load-use.png"><img src="load-use.png" alt="Timing diagram of a load-use stall followed by a bubble and MEM/WB forwarding" loading="lazy"></a>
-    <figcaption>Decode holds for one cycle, execute takes a bubble, and the loaded value forwards from MEM/WB. The dependent instruction writes 42 to x6.</figcaption>
-  </figure>
-  <h2>Wrong-path store</h2>
-  <figure>
-    <a href="branch-flush.png"><img src="branch-flush.png" alt="Timing diagram of a taken branch redirecting fetch and discarding a younger store" loading="lazy"></a>
-    <figcaption>A taken branch clears the younger stages. The store on the skipped path never commits.</figcaption>
-  </figure>
-  <p><a href="https://github.com/youssefamarir/rv32i-core/blob/main/docs/bugs.md">Debugging notes</a> · <a href="https://github.com/youssefamarir/rv32i-core/blob/main/evidence/regression.log">Full regression log</a></p>
-</main>
+<body class="pj">
+<canvas id="circuit-background" aria-hidden="true"></canvas>
+<div class="page-progress" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a href="../../" class="brand">youssef<b>.</b>amarir</a>
+    <ul>
+      <li><a href="../../#projects">Projects</a></li>
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#skills">Skills</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="cta" href="../../Youssef_Amarir_Resume.pdf?v=bw2" target="_blank" rel="noopener">Resume ↓</a>
+      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="pj-hero">
+  <a class="crumb" href="../../#rv32i-core">← All projects</a>
+  <div class="eyebrow">RTL · SystemVerilog · Nov 2026</div>
+  <h1>RV32I processor</h1>
+  <p class="lead">A single-cycle core and a five-stage pipeline in SystemVerilog. They share one decoder, ALU, register file, memory wrapper and retirement interface, so both are checked against the same contract: an independent Python model of the RV32I instruction set.</p>
+  <div class="tags"><span>SystemVerilog</span><span>RISC-V</span><span>Icarus Verilog</span><span>Python</span><span>Computer architecture</span></div>
+  <div class="btns"><a class="btn primary" href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">Source and tests ↗</a><a class="btn ghost" href="https://github.com/youssefamarir/rv32i-core/blob/main/evidence/regression.log" target="_blank" rel="noopener">Regression log</a></div>
+</header>
+
+<section style="padding-top:40px">
+  <div class="kpis">
+    <div><b data-count="48">48</b><span>programs: 38 directed, 10 seeded random</span></div>
+    <div><b data-count="149">149</b><span>simulations across three configurations</span></div>
+    <div><b data-count="38109">38,109</b><span>retired instructions compared one by one</span></div>
+    <div><b>13/13</b><span>injected RTL bugs caught</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Datapath</h2>
+  <p>IF, ID, EX, MEM and WB, with a valid bit in every pipeline register. Register writes and store commits are gated on the owning stage’s valid bit. A <code>FORWARD</code> parameter selects interlock-only or full forwarding.</p>
+  <figure class="fig dark"><img src="datapath.svg" data-zoom="datapath.svg" alt="Pipeline datapath with fetch, decode, execute, memory and writeback stages, bypass paths and trace buffer"><figcaption>Bypass paths feed execute from the two older stages. The trace buffer records stage PCs and control decisions each cycle.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Step through the hazards</h2>
+  <p>This uses the same rules as the core. Turn forwarding off to see the interlock cost, then step one clock at a time.</p>
+  <div class="pipe" data-pipeline style="margin-top:22px" aria-label="Interactive five-stage pipeline diagram"></div>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Hazard</th><th>Forwarding off</th><th>Forwarding on</th></tr></thead>
+    <tbody>
+      <tr><td>ALU result needed by the next 1–2 instructions</td><td>Hold IF and ID, bubble into EX until the producer reaches WB</td><td>Forward from EX/MEM (newest) or MEM/WB</td></tr>
+      <tr><td>Producer in WB, consumer in ID</td><td>WB-to-ID bypass in the register read path</td><td>Same</td></tr>
+      <tr><td>Load followed by its consumer</td><td>Interlock as above</td><td>One stall, then forward from MEM/WB</td></tr>
+      <tr><td>Store data from a recent result</td><td>Interlock</td><td>Forwarded on the rs2 path into EX/MEM</td></tr>
+      <tr><td>Taken branch or jump</td><td>Resolved in EX, 2 bubbles</td><td>Same</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">I added the WB-to-ID bypass because it removes a third interlock cycle in both modes for the cost of one comparator and one mux per read port.</p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <p>Cycle counts for identical retirement streams and signatures. Measured with Icarus Verilog 13.0 and riscv32-esp-elf-gcc 14.2.0.</p>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Workload</th><th>Retired</th><th>Single-cycle</th><th>Pipeline, fwd off</th><th>Pipeline, fwd on</th><th>Reduction</th></tr></thead>
+    <tbody>
+      <tr><td><code>demo.c</code> (fill, insertion sort, checksum, -O2)</td><td>7,301</td><td>7,302</td><td>12,442</td><td>9,130</td><td><b style="color:var(--accent)">26.6%</b></td></tr>
+      <tr><td>10 random programs</td><td>4,743</td><td>4,753</td><td>8,743</td><td>5,772</td><td><b style="color:var(--accent)">34.0%</b></td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig"><img loading="lazy" src="../../img/rv32i/regression.webp" data-zoom="../../img/rv32i/regression.webp" width="1950" height="1231" alt="Regression run output listing every test, configuration and result"><figcaption>The regression builds every program, simulates all three configurations and compares every retired instruction with the reference model. It exits 0 only when every check passes.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Waveforms</h2>
+  <div class="two">
+    <figure class="fig"><img loading="lazy" src="../../img/rv32i/load-use-wave.webp" data-zoom="../../img/rv32i/load-use-wave.webp" width="1950" height="1173" alt="Timing diagram of a load-use stall followed by a bubble and MEM/WB forwarding"><figcaption><b>Load-use stall.</b> Decode holds for one cycle, execute takes a bubble, and the loaded value forwards from MEM/WB. The dependent instruction writes 42 to x6.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" src="../../img/rv32i/branch-flush-wave.webp" data-zoom="../../img/rv32i/branch-flush-wave.webp" width="1950" height="1110" alt="Timing diagram of a taken branch redirecting fetch and discarding a younger store"><figcaption><b>Wrong-path store.</b> A taken branch clears the younger stages. The store on the skipped path never commits.</figcaption></figure>
+  </div>
+  <figure class="fig"><img loading="lazy" src="../../img/rv32i/trace-demo.webp" data-zoom="../../img/rv32i/trace-demo.webp" width="1950" height="670" alt="Decoded trace buffer dump showing stage PCs, forwarding selects and stall reasons around a trigger"><figcaption><b>Trace buffer.</b> A 16-entry ring stores one 128-bit sample per cycle: valid bits, the five stage PCs, forwarding selects, stall reason and redirect target. It triggers on a stall or redirect and freezes a set number of samples later.</figcaption></figure>
+</section>
+
+<section>
+  <h2>How it was verified</h2>
+  <div class="prose"><ul>
+    <li>Every instruction’s retirement record is written to a text trace and compared line by line with <code>refmodel.py</code>, for the single-cycle core and both pipeline modes.</li>
+    <li>Stops are precise: a fault travels with its instruction and is reported in WB. Younger instructions leave no register write, store, retirement or redirect.</li>
+    <li>A mutation script injects 13 RTL bugs one at a time and confirms each one fails the regression.</li>
+    <li>A failing run saves the disassembly, both traces and a waveform for debugging.</li>
+  </ul></div>
+  <p class="note">Results are from RTL simulation. The core has not been synthesized or run on an FPGA yet. Combinational ROM and RAM reads keep the design simple; a block RAM build would need an extra fetch stage or a wait cycle.</p>
+  <p style="margin-top:18px"><a style="color:var(--accent)" href="https://github.com/youssefamarir/rv32i-core/blob/main/docs/bugs.md" target="_blank" rel="noopener">Debugging notes ↗</a> · <a style="color:var(--accent)" href="https://github.com/youssefamarir/rv32i-core/blob/main/docs/architecture.md" target="_blank" rel="noopener">Architecture notes ↗</a></p>
+  <div class="next-proj"><a href="../msp430/">← Previous<b>MSP430 range finder</b></a><a href="../sentry/" style="text-align:right">Next →<b>SENTRY</b></a></div>
+</section>
+
+<footer>
+  <span>© <span id="yr"></span> Youssef Amarir</span>
+  <span>Orlando, FL · <a href="mailto:youssefamarir@gmail.com">youssefamarir@gmail.com</a></span>
+</footer>
+<script src="../../assets/main.js?v=3"></script>
+<script src="../../assets/pipeline.js?v=3"></script>
 </body>
 </html>
