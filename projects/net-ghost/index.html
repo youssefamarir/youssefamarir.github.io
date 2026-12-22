@@ -4,16 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Net Ghost | Youssef Amarir</title>
-<meta name="description" content="Handheld ESP32-S3 network tester: wired diagnostics, switch discovery, Wi-Fi and BLE surveys, and PCAP capture.">
+<meta name="description" content="I built a handheld tester to check Ethernet links, read switch PoE reports, identify misconfigured ports and compare Wi-Fi signal strength in the field.">
 <meta property="og:title" content="Net Ghost | Youssef Amarir">
-<meta property="og:description" content="Handheld ESP32-S3 network tester: wired diagnostics, switch discovery, Wi-Fi and BLE surveys, and PCAP capture.">
-<meta property="og:image" content="https://youssefamarir.github.io/img/og.png">
+<meta property="og:description" content="I built a handheld tester to check Ethernet links, read switch PoE reports, identify misconfigured ports and compare Wi-Fi signal strength in the field.">
+<meta property="og:image" content="https://youssefamarir.github.io/img/netghost/poster.jpg">
 <meta name="theme-color" content="#090b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090b0c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23ff763b' stroke-width='2'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23ff763b' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css?v=4">
+<style>
+.ng-intro{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);align-items:center;gap:clamp(26px,5vw,74px)}
+.ng-intro .lead + .lead{margin-top:16px}
+.ng-intro figure{margin:0;scroll-margin-top:98px}
+.ng-intro video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#08121d;border-radius:12px;box-shadow:0 14px 58px #0006}
+.ng-intro figcaption,.pj .fig figcaption{color:var(--dim)}
+.pj .fig strong{color:var(--text);font-weight:600}
+.pj .prose a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.ng-wifi{align-items:center}
+.ng-wifi .fig{margin:0}
+@media(max-width:840px){.ng-intro{grid-template-columns:1fr}.ng-intro figure{width:100%;max-width:480px;justify-self:center}}
+</style>
 </head>
 <body class="pj">
 <canvas id="circuit-background" aria-hidden="true"></canvas>
@@ -36,68 +48,81 @@
 
 <header class="pj-hero">
   <a class="crumb" href="../../#projects">← All projects</a>
-  <div class="eyebrow">Firmware · networking · 2026</div>
-  <h1>Net Ghost</h1>
-  <p class="lead">A handheld network tester on an ESP32-S3 with W5500 Ethernet and a round touchscreen. It identifies the switch port it’s plugged into, tests connectivity, checks for common misconfigurations and records traffic for Wireshark. It grew out of the original SENTRY development board and shares its firmware base.</p>
-  <div class="tags"><span>ESP32-S3</span><span>ESP-IDF 5.5</span><span>C</span><span>LVGL 8.4</span><span>W5500</span><span>BLE</span><span>PCAP</span></div>
-  <div class="btns"><a class="btn primary" href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">Source and releases ↗</a><a class="btn ghost" href="https://github.com/youssefamarir/net-ghost/blob/main/VALIDATION.md" target="_blank" rel="noopener">Validation record</a></div>
+  <div class="ng-intro">
+    <div>
+      <div class="eyebrow">Embedded systems · Field support</div>
+      <h1>Net Ghost</h1>
+      <p class="lead">When a desk phone stays dark, I want to know whether the jack is live and whether the switch offers Power over Ethernet. I built this handheld tester so I could check both right at the desk.</p>
+      <p class="lead">It’s helped me spot misconfigured ports and tell a network engineer which switch and interface to check.</p>
+      <div class="tags"><span>ESP32-S3</span><span>Embedded C</span><span>W5500</span><span>LVGL</span><span>LLDP / CDP</span></div>
+      <div class="btns"><a class="btn primary" href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://github.com/youssefamarir/net-ghost/blob/main/docs/FIELD-GUIDE.md" target="_blank" rel="noopener">Field guide ↗</a></div>
+    </div>
+    <figure class="fig dark" id="demo">
+      <video controls playsinline preload="metadata" width="1080" height="1350" poster="../../img/netghost/poster.jpg" aria-label="Net Ghost field demo with on-screen explanations" aria-describedby="demo-caption">
+        <source src="../../img/netghost/net-ghost.mp4" type="video/mp4">
+        <a href="../../img/netghost/net-ghost.mp4">Watch the field demo</a>
+      </video>
+      <figcaption id="demo-caption">A silent walkthrough with captions. I covered the network identifiers in the photos.</figcaption>
+    </figure>
+  </div>
 </header>
 
-<section style="padding-top:40px">
-  <div class="kpis">
-    <div><b>4</b><span>discovery protocols: LLDP, LLDP-MED, CDP, FDP</span></div>
-    <div><b>3</b><span>interfaces: round touchscreen, web dashboard, Bluetooth GUI</span></div>
-    <div><b data-count="189">189</b><span>packet records in a 5 s Wi-Fi capture test</span></div>
-    <div><b>v2.2.1</b><span>installed and read-back verified on the device</span></div>
-  </div>
-  <figure class="fig dark"><img src="../../img/netghost/web-gui.webp" data-zoom="../../img/netghost/web-gui.webp" width="1800" height="1278" alt="Net Ghost web interface with AutoTest, tools and device tabs"><figcaption>The web interface served from the tester. Results also show on the round screen.</figcaption></figure>
-</section>
-
 <section>
-  <h2>What it does</h2>
-  <div class="table-wrap"><table class="data">
-    <thead><tr><th>Area</th><th>Capabilities</th></tr></thead>
-    <tbody>
-      <tr><td>Wired diagnostics</td><td>Link, DHCP, gateway, DNS and internet AutoTest, static addressing, live port statistics, port LED blink</td></tr>
-      <tr><td>Switch discovery</td><td>Switch name, port, management IP, VLANs, model and advertised PoE information</td></tr>
-      <tr><td>Wi-Fi</td><td>SSID, BSSID, RSSI, security, channel load, AP survey logs and bounded passive PCAP recording</td></tr>
-      <tr><td>BLE</td><td>Eight-second passive advertisement scan, up to 20 devices, CSV export</td></tr>
-      <tr><td>Network tools</td><td>Ping, traceroute, DNS, TCP port checks, host inventory, Wake-on-LAN and bufferbloat sampling</td></tr>
-      <tr><td>Switch configuration</td><td>SSH VLAN configuration for Ruckus ICX with a command preview and confirmation step</td></tr>
-      <tr><td>Environment</td><td>BME688 temperature, humidity, pressure and raw gas resistance</td></tr>
-    </tbody>
-  </table></div>
-  <div class="gallery" style="--cols:3;--ar:820/1100">
-    <figure class="fig dark"><img loading="lazy" src="../../img/netghost/port.webp" data-zoom="../../img/netghost/port.webp" alt="Net Ghost mobile view: port and link tests"><figcaption>Port and link tests</figcaption></figure>
-    <figure class="fig dark"><img loading="lazy" src="../../img/netghost/tools.webp" data-zoom="../../img/netghost/tools.webp" alt="Net Ghost mobile view: network tools"><figcaption>Network tools</figcaption></figure>
-    <figure class="fig dark"><img loading="lazy" src="../../img/netghost/device.webp" data-zoom="../../img/netghost/device.webp" alt="Net Ghost mobile view: device status"><figcaption>Device status</figcaption></figure>
+  <h2>What I can tell at the wall jack</h2>
+  <div class="gallery" style="--ar:4/5">
+    <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/link.webp" data-zoom="../../img/netghost/link.webp" alt="Net Ghost shows a 100 Mb/s full-duplex Ethernet link"><figcaption><strong>Link.</strong> The jack negotiated 100 Mb/s full duplex, the maximum for the tester’s Ethernet chip.</figcaption></figure>
+    <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/poe.webp" data-zoom="../../img/netghost/poe.webp" alt="Power over Ethernet screen showing an LLDP power offer of 13.6 watts"><figcaption><strong>Power.</strong> The switch reported 13.6 W allocated. Verifying power under load takes a separate electrical test.</figcaption></figure>
+    <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/switch.webp" data-zoom="../../img/netghost/switch.webp" alt="LLDP switch details with switch name, port ID and VLAN covered"><figcaption><strong>Switch.</strong> LLDP identified the switch and advertised the port ID and VLAN. I keep those values in the private ticket.</figcaption></figure>
   </div>
 </section>
 
 <section>
-  <h2>A bug worth mentioning</h2>
+  <h2>What goes in the ticket</h2>
   <div class="prose">
-    <p>Version 2.2.0 crashed the HTTP task after a large BLE scan. The handler built the JSON for the full result list in a 3.5 KB local array, which overflowed the task’s stack. In 2.2.1 I serialize the BLE results straight into the heap response buffer. Repeated scan-then-dashboard cycles now pass all five HTTP checks without a reboot, and BME688 sampling keeps running.</p>
-    <p>Release images are hash-checked and read back after flashing. The installer matches the USB serial of the target, saves a full 16 MB backup first and verifies every written image.</p>
+    <p>A link light can come on even when a port is on the wrong VLAN. I compare the VLAN the switch advertises with the service the device needs. When they differ, I send the engineer the jack location, switch name, port ID, expected service and the actual test results.</p>
+    <p>One AutoTest showed why I keep the individual timings. The gateway replied in 1 ms, yet DHCP took 9.5 seconds. That’s a reason to repeat the address check before blaming the cable.</p>
+  </div>
+  <div class="gallery" style="--ar:4/5">
+    <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/autotest.webp" data-zoom="../../img/netghost/autotest.webp" alt="AutoTest shows a DHCP warning alongside successful gateway, DNS and internet checks"><figcaption><strong>AutoTest.</strong> The warning tells me which step took the longest.</figcaption></figure>
+    <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/stats.webp" data-zoom="../../img/netghost/stats.webp" alt="Live port counters showing five minutes and fifty-one seconds with no link drops"><figcaption><strong>Port history.</strong> The link stayed up for 5 minutes and 51 seconds with zero drops.</figcaption></figure>
+    <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/traffic.webp" data-zoom="../../img/netghost/traffic.webp" alt="Net Ghost shows protocol totals for 208 frames with the device address hidden"><figcaption><strong>Traffic.</strong> The tester saw 208 frames on this port. Link control accounted for 91% of this sample.</figcaption></figure>
   </div>
 </section>
 
 <section>
-  <h2>Tested, and not yet tested</h2>
-  <div class="two">
-    <div class="prose"><p><b>Checked on the device</b></p><ul>
-      <li>Display start-up at 40 MHz SPI with DMA, W5500 bring-up</li>
-      <li>BME688 detection and live readings</li>
-      <li>AP survey CSV, Wi-Fi PCAP recording and download</li>
-      <li>Repeated BLE scans followed by HTTP checks</li>
-      <li>Bad file paths and unsupported commands return HTTP 400</li>
-    </ul></div>
-    <div class="prose"><p><b>Still needs a connected switch</b></p><ul>
-      <li>Live Ethernet packet capture</li>
-      <li>SSH VLAN changes on Ruckus ICX / FastIron</li>
-      <li>Touchscreen tap testing and Bluetooth GUI pairing</li>
-    </ul>
-    <p class="note">Wi-Fi is 2.4 GHz only. Captures use 512-byte snapshots and a 2 MB file cap. Ethernet sees frames delivered to its own port, not the whole switched network.</p></div>
+  <h2>Checking Wi-Fi where the problem happens</h2>
+  <div class="prose">
+    <p>When someone says the Wi-Fi cuts out at their desk, I start there. I compare the signal over time with a spot where the connection works well, checking that the tester stays on the same access point. A reading closer to zero is stronger.</p>
+    <p>The signal here was strong at <strong>−44 dBm</strong>. The graph ranged from −48 to −35 dBm and averaged −42 dBm. If the reading stays strong while the connection struggles, I check latency and packet loss next. The ESP32-S3 covers 2.4 GHz Wi-Fi only.</p>
+  </div>
+  <div class="gallery" style="--cols:2;--ar:4/5">
+    <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/signal.webp" data-zoom="../../img/netghost/signal.webp" alt="The signal graph shows −44 dBm and an average of −42 dBm"><figcaption><strong>Signal history.</strong> I watch for a sustained drop as I walk toward the spot where the connection cuts out.</figcaption></figure>
+    <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/scan.webp" data-zoom="../../img/netghost/scan.webp" alt="Net Ghost shows channels and signal levels with network names covered"><figcaption><strong>Nearby networks.</strong> The scan found nine networks. Shared channels are a clue, but this count alone can’t establish congestion.</figcaption></figure>
+  </div>
+</section>
+<section>
+  <h2>A closer look on my phone</h2>
+  <div class="gallery" style="--cols:2;--ar:1080/936">
+    <figure class="fig dark"><img loading="lazy" width="1080" height="936" src="../../img/netghost/dashboard.webp" data-zoom="../../img/netghost/dashboard.webp" alt="Local Wi-Fi dashboard with address and network fields covered"><figcaption>The phone shows the tester’s signal history and channel. This reading came from channel 1 at 2412 MHz.</figcaption></figure>
+    <figure class="fig dark"><img loading="lazy" width="1080" height="936" src="../../img/netghost/sensor.webp" data-zoom="../../img/netghost/sensor.webp" alt="Local temperature and humidity readings from the BME688 sensor"><figcaption>The BME688 sensor also lets me check the temperature and humidity near equipment. Here it read 86.0 °F and 46.7% relative humidity.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Inside the tester</h2>
+  <div class="prose">
+    <p>I wrote the firmware in C using ESP-IDF 5.5. An ESP32-S3 runs the round LVGL touchscreen and the local dashboard. The W5500 handles 10/100 Ethernet. The hardware grew out of my <a href="../sentry/">SENTRY environmental monitor</a>.</p>
+    <p>I use the screen for quick checks and the dashboard when I want a larger view. It also supports Bluetooth surveys and packet capture for troubleshooting on an authorized network.</p>
+  </div>
+  <figure class="fig dark"><img loading="lazy" src="../../img/netghost/web-gui.webp" data-zoom="../../img/netghost/web-gui.webp" width="1800" height="1278" alt="Net Ghost local dashboard showing port, diagnostic tools and device pages"><figcaption>The local dashboard before connecting an Ethernet cable.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Fixing a reboot after Bluetooth scans</h2>
+  <div class="prose">
+    <p>In version 2.2.0, opening the dashboard after a large Bluetooth scan could restart the tester. I traced the crash to a 3.5 KB array on the HTTP task’s stack. In 2.2.1, I wrote the scan results directly into the response buffer on the heap.</p>
+    <p>I repeated the scans and checked five HTTP endpoints after each one. The tester stayed up and the environmental sensor kept taking readings. I also verified 189 packet records in a five-second Wi-Fi capture.</p>
+    <p><a href="https://github.com/youssefamarir/net-ghost/blob/main/VALIDATION.md" target="_blank" rel="noopener">Read the validation record and remaining tests ↗</a></p>
   </div>
   <div class="next-proj"><a href="../sentry/">← Previous<b>SENTRY</b></a><a href="../msp430/" style="text-align:right">Next →<b>MSP430 range finder</b></a></div>
 </section>

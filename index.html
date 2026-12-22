@@ -191,16 +191,15 @@
     <article class="card feature" data-cat="fw">
       <div class="split" style="align-items:center"><div><div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
       <h3>Net Ghost handheld network tester</h3>
-      <p>A handheld diagnostics and passive analysis tool on an ESP32-S3 with W5500 Ethernet and a round touchscreen. I verified 189 packets in a five-second capture and fixed a stack overflow that could reset the device after a Bluetooth scan.</p>
-
+      <p>I built Net Ghost for my field support work. At a wall jack, I can check the Ethernet link and see whether the switch reports PoE. The switch name, port ID and advertised VLAN have helped me flag misconfigured ports for the network engineer.</p>
       <div class="more" id="more-ng"><div><ul>
-        <li>Wired tests: link, DHCP, gateway, DNS and internet, plus switch and port discovery over LLDP, LLDP-MED, CDP and FDP.</li>
-        <li>Wi-Fi and BLE surveys, packet capture to PCAP and CSV for Wireshark, ping, traceroute, port checks and Wake-on-LAN.</li>
-        <li>Fixed a stack overflow in the HTTP task after large BLE scans by writing the JSON straight into a heap buffer.</li>
+        <li>AutoTest checks address assignment, gateway response, DNS and internet access separately.</li>
+        <li>A 2.4 GHz signal graph lets me compare Wi-Fi strength where users report problems.</li>
+        <li>I fixed a stack overflow that could reboot the tester after a Bluetooth scan and verified the fix on the hardware.</li>
       </ul></div></div>
-      <div class="tags"><span>ESP32-S3</span><span>ESP-IDF</span><span>LVGL</span><span>PCAP</span><span>BLE</span></div>
-      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/">Case study →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </div><div class="thumb" data-zoom="img/netghost/web-gui.webp" data-caption="Net Ghost web interface served from the device"><img loading="lazy" src="img/netghost/web-gui.webp" width="1800" height="1278" alt="Net Ghost web interface"></div></div></article>
+      <div class="tags"><span>ESP32-S3</span><span>Embedded C</span><span>W5500</span><span>LVGL</span><span>LLDP</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/#demo">Field demo →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div><div class="thumb" style="aspect-ratio:1.28" data-zoom="img/netghost/cover.webp" data-caption="Net Ghost on the bench"><img loading="lazy" style="object-position:center" src="img/netghost/cover.webp" width="1080" height="936" alt="Net Ghost handheld network tester on the bench with its Ethernet link light on"></div></div></article>
 
     <!-- MSP430 -->
     <article class="card feature" data-cat="fw hw">
