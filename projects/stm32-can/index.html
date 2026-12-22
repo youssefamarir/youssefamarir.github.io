@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STM32 CAN motor controller | Youssef Amarir</title>
+<meta name="description" content="Two STM32F446RE boards and a rotary encoder control two DC motors. Watch the bench test and explore the recorded PWM sweep.">
+<meta property="og:title" content="STM32 CAN motor controller | Youssef Amarir">
+<meta property="og:description" content="Two STM32F446RE boards and a rotary encoder control two DC motors. Watch the bench test and explore the recorded PWM sweep.">
+<meta property="og:image" content="https://youssefamarir.github.io/projects/stm32-can/poster.jpg">
+<meta name="theme-color" content="#090b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090b0c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23ff763b' stroke-width='2'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23ff763b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=3">
+<link rel="canonical" href="https://youssefamarir.github.io/projects/stm32-can/">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body class="pj">
+<canvas id="circuit-background" aria-hidden="true"></canvas>
+<div class="page-progress" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a href="../../" class="brand">youssef<b>.</b>amarir</a>
+    <ul>
+      <li><a href="../../#projects">Projects</a></li>
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#skills">Skills</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="cta" href="../../Youssef_Amarir_Resume.pdf?v=20261222-can" target="_blank" rel="noopener">Resume ↓</a>
+      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="pj-hero">
+  <a class="crumb" href="../../#stm32-can">← All projects</a>
+  <div class="split" style="align-items:center">
+    <div>
+      <div class="eyebrow">Embedded systems · Dec 2026</div>
+      <h1>Two motors.<br>One CAN bus.</h1>
+      <p class="lead">I built a controller that sends each turn of a knob from one STM32 to another. Turn to change both motors together. Press to stop.</p>
+      <div class="btns"><a class="btn primary" href="https://github.com/youssefamarir/stm32-can-motor-control">Source and tests ↗</a><a class="btn ghost" href="#sweep">Explore the data ↓</a></div>
+    </div>
+    <figure class="demo">
+      <video controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720" aria-describedby="video-note" aria-label="Knob control of both yellow motors" src="demo.mp4"></video>
+      <figcaption id="video-note">24 seconds · Sound on to hear the motors change speed. Watch the supply current drop as both shafts stop.</figcaption>
+    </figure>
+  </div>
+  <div class="kpis">
+    <div><b>500 kbit/s</b><span>Classical CAN bus</span></div>
+    <div><b>20 ms</b><span>Between commands</span></div>
+    <div><b>20 kHz</b><span>Measured PWM frequency</span></div>
+    <div><b>78 / 78</b><span>Active samples matched</span></div>
+  </div>
+</header>
+
+<section id="sweep">
+  <div class="eyebrow">01 / Recorded test</div>
+  <h2>What happened as I turned the knob?</h2>
+  <p>During a separate 39-second bench run, I turned the encoder up, backed off, and turned it up again. Both motors followed. The receiver reported 29 distinct duty levels, then returned to zero and locked when I pressed the knob.</p>
+  <div class="plot">
+    <div class="readings">
+      <div>Sample<output id="sample">01 / 78</output></div>
+      <div>Log time<output id="stamp">00:03:42</output></div>
+      <div>Command<output id="cmd">25 / 1000</output></div>
+      <div>Reported duty<output id="duty">45.0%</output></div>
+    </div>
+    <div class="chart">
+      <div class="ticks"><span>65%</span><span>55%</span><span>45%</span></div>
+      <svg viewBox="0 0 770 220" preserveAspectRatio="none" role="img" aria-label="Active duty rises from 45 to 65 percent, dips, returns to 65 percent and falls back to 45 percent">
+        <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff763b" stop-opacity=".32"/><stop offset="1" stop-color="#ff763b" stop-opacity=".01"/></linearGradient></defs>
+        <path d="M0 10H770M0 110H770M0 210H770" stroke="#444a4a" stroke-dasharray="4 5"/>
+        <polygon points="0,220 0,210 10,210 20,210 30,210 40,210 50,210 60,210 70,205 80,200 90,200 100,195 110,195 120,190 130,175 140,170 150,155 160,145 170,145 180,130 190,120 200,100 210,90 220,70 230,50 240,45 250,30 260,10 270,10 280,10 290,10 300,10 310,10 320,10 330,10 340,10 350,10 360,10 370,10 380,10 390,10 400,10 410,10 420,10 430,10 440,10 450,20 460,40 470,45 480,55 490,60 500,80 510,60 520,50 530,40 540,20 550,10 560,10 570,10 580,10 590,10 600,10 610,10 620,25 630,45 640,60 650,90 660,100 670,105 680,120 690,125 700,135 710,150 720,165 730,170 740,190 750,200 760,210 770,210 770,220" fill="url(#shade)"/>
+        <polyline points="0,210 10,210 20,210 30,210 40,210 50,210 60,210 70,205 80,200 90,200 100,195 110,195 120,190 130,175 140,170 150,155 160,145 170,145 180,130 190,120 200,100 210,90 220,70 230,50 240,45 250,30 260,10 270,10 280,10 290,10 300,10 310,10 320,10 330,10 340,10 350,10 360,10 370,10 380,10 390,10 400,10 410,10 420,10 430,10 440,10 450,20 460,40 470,45 480,55 490,60 500,80 510,60 520,50 530,40 540,20 550,10 560,10 570,10 580,10 590,10 600,10 610,10 620,25 630,45 640,60 650,90 660,100 670,105 680,120 690,125 700,135 710,150 720,165 730,170 740,190 750,200 760,210 770,210" stroke="#ff894f" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/>
+        <path id="cursor" d="M0 0V220" stroke="#fff" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span id="marker" aria-hidden="true"></span>
+      <input id="pick" type="range" min="1" max="78" step="1" value="1" aria-label="Recorded sample">
+    </div>
+    <div class="plot-note"><label for="pick">Drag the slider or use the arrow keys to inspect each reading.</label><a href="https://github.com/youssefamarir/stm32-can-motor-control/blob/main/docs/knob-sweep.txt">Raw log ↗</a></div>
+  </div>
+  <p class="source-note">The plot shows the duty the firmware commanded. I checked the mapping with a <a href="https://github.com/youssefamarir/stm32-can-motor-control/blob/main/tools/check_sweep.py">Python script</a>. I observed shaft motion directly and did not measure RPM.</p>
+</section>
+
+<section>
+  <div class="eyebrow">02 / Hardware</div>
+  <h2>From a click to a PWM signal</h2>
+  <div class="two">
+    <figure class="fig"><img loading="lazy" src="overview.jpg" data-zoom="overview.jpg" alt="The development boards, bench supply and two gearmotors"><figcaption>Two NUCLEO-F446RE boards, two SN65HVD230 transceivers and one Pololu G2 H-bridge.</figcaption></figure>
+    <div class="prose path">
+      <h3>Read the encoder</h3><p>Board A uses TIM3 to count quadrature transitions. Each click moves the command by 25 on a 0–1000 scale. Pressing the shaft resets the command.</p>
+      <h3>Send the latest command</h3><p>Board A sends CAN ID <code>0x181</code>. A receive interrupt on Board B updates a one-element FreeRTOS queue. B replies on <code>0x182</code> with its state and duty.</p>
+      <h3>Drive the pair</h3><p>A 5 ms task checks the age of each command and updates TIM2. Both motors share one driver channel and turn in a fixed direction.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">03 / Troubleshooting</div>
+  <h2>When neither motor moved</h2>
+  <p>I tested each motor separately and checked the input range of the driver. With the driver disconnected, I changed the scope from 50 mV/div to 1 V/div and set a rising trigger at 1.48 V. The first few cycles were finally easy to see.</p>
+  <div class="two">
+    <figure class="fig"><img loading="lazy" src="pwm.jpg" data-zoom="pwm.jpg" alt="Rigol oscilloscope showing a 20.000 kHz PWM signal"><figcaption>The scope measured a 50 µs period on D6. The 350 ms burst limit came from the receiver firmware.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" src="motors.jpg" data-zoom="motors.jpg" alt="Both yellow gearmotors connected to a common driver"><figcaption>I checked a single burst with both motors before enabling sustained knob control on this unloaded pair.</figcaption></figure>
+  </div>
+  <div class="prose"><p>USB readings could queue up while the test tool waited for keyboard input. I changed it to discard pending samples and check fresh reports after a prompt. I also paused CAN with the output locked and verified the receiver stayed locked on recovery.</p></div>
+  <div class="btns"><a class="btn primary" href="https://github.com/youssefamarir/stm32-can-motor-control/blob/main/BENCH.md">Bench guide ↗</a><a class="btn ghost" href="https://github.com/youssefamarir/stm32-can-motor-control/tree/main/media">All photos and videos ↗</a></div>
+  <div class="next-proj"><a href="../rv32i/">← Previous<b>RV32I processor</b></a><a href="../sentry/" style="text-align:right">Next →<b>SENTRY</b></a></div>
+</section>
+<footer>
+  <span>© <span id="yr"></span> Youssef Amarir</span>
+  <span>Orlando, FL · <a href="mailto:youssefamarir@gmail.com">youssefamarir@gmail.com</a></span>
+</footer>
+<script src="../../assets/main.js?v=3"></script>
+<script src="sweep.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+.demo video{width:100%;height:auto;border-radius:12px;display:block;background:#000;box-shadow:0 16px 44px #0005}
+.demo figcaption,.plot-note,.source-note{font-size:14px;color:var(--dim);margin-top:14px}
+.pj-hero h1{font-size:clamp(44px,5.3vw,68px)}
+.pj .kpis span{color:var(--dim)}
+.pj .fig{margin-top:12px}
+.plot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,36px);margin-top:26px}
+.readings{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;color:var(--dim);font-size:14px}
+.readings output{display:block;color:var(--text);font:500 clamp(16px,2.2vw,25px) var(--mono);margin-top:4px}
+.readings #duty,.source-note a,.plot a{color:var(--accent2)}
+.chart{position:relative;margin:28px 9px 55px 52px;height:clamp(150px,20vw,228px)}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.ticks{position:absolute;right:calc(100% + 13px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;color:var(--dim);font:14px/1.4 var(--mono)}
+#marker{position:absolute;transform:translate(-50%,-50%);left:0;top:95%;width:13px;height:13px;border-radius:50%;border:3px solid white;background:var(--accent);pointer-events:none}
+#pick{width:calc(100% + 16px);margin:0;position:absolute;left:-8px;top:100%;height:40px;cursor:ew-resize;accent-color:var(--accent)}
+.plot-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.path h3{font:600 19px var(--head);margin:12px 0 5px}
+.source-note{max-width:760px}
+@media(max-width:760px){.readings{grid-template-columns:repeat(2,1fr)}.pj-hero .split{grid-template-columns:1fr;gap:24px}.pj .kpis{grid-template-columns:repeat(2,1fr)}.kpis div{padding:12px}.kpis b{font-size:21px}.pj section{padding-top:48px}.chart{margin-left:40px}}

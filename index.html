@@ -32,7 +32,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a class="cta" href="Youssef_Amarir_Resume.pdf?v=20261213-final" target="_blank" rel="noopener">Resume ↓</a>
+      <a class="cta" href="Youssef_Amarir_Resume.pdf?v=20261222-can" target="_blank" rel="noopener">Resume ↓</a>
       <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
     </div>
   </div>
@@ -45,7 +45,7 @@
     <p class="lead">I’m Youssef Amarir, a computer engineer in Orlando. I <b>write and verify RTL</b> in SystemVerilog, <b>write C firmware</b> for microcontrollers, and <b>design and bring up my own boards</b>.</p>
     <div class="btns">
       <a class="btn primary" href="#projects">View my work</a>
-      <a class="btn ghost" href="Youssef_Amarir_Resume.pdf?v=20261213-final" target="_blank" rel="noopener">Resume</a>
+      <a class="btn ghost" href="Youssef_Amarir_Resume.pdf?v=20261222-can" target="_blank" rel="noopener">Resume</a>
       <a class="btn ghost" href="https://github.com/youssefamarir" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -54,7 +54,7 @@
 </header>
 
 <div class="stats" aria-label="Highlights">
-  <div class="stat"><div class="num" data-count="38109">38,109</div><p>retired instructions checked against my Python ISA model</p></div>
+  <div class="stat"><div class="num" data-count="38385">38,385</div><p>retirement and stop events checked against my Python ISA model</p></div>
   <div class="stat"><div class="num"><span data-count="20">20</span><small>/20</small></div><p>hidden hardware trojans and faults found by my testbench</p></div>
   <div class="stat"><div class="num" data-count="97">97</div><p>components on the SENTRY main board I laid out</p></div>
   <div class="stat"><div class="num"><span data-count="1.7" data-dec="1">1.7</span><small>mm</small></div><p>resolution of my MSP430 ultrasonic range finder</p></div>
@@ -71,20 +71,34 @@
 
   <div class="projects-grid">
 
+    <!-- STM32 CAN -->
+    <article class="card feature" id="stm32-can" data-cat="fw hw">
+      <div class="split" style="align-items:center">
+        <div>
+          <div class="kicker"><b>Embedded C · FreeRTOS</b><span>Dec 2026</span></div>
+          <h3>One knob, two motors and a CAN bus</h3>
+          <p>I linked two STM32F446RE boards over 500 kbit/s CAN. One reads a rotary encoder. The other drives two DC motors together. I measured 20 kHz PWM on the scope and checked all 78 active samples from a speed sweep against the knob commands.</p>
+          <div class="tags"><span>STM32</span><span>CAN</span><span>FreeRTOS</span><span>PWM</span></div>
+          <div class="card-links"><a href="projects/stm32-can/">Demo and test results →</a><a href="https://github.com/youssefamarir/stm32-can-motor-control" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <video controls playsinline preload="none" width="1280" height="720" poster="projects/stm32-can/poster.jpg" style="display:block;width:100%;height:auto;border-radius:9px" aria-label="24-second STM32 motor demonstration with the motor sound changing as I turn the encoder" src="projects/stm32-can/demo.mp4"></video>
+      </div>
+    </article>
+
     <!-- RV32I -->
     <article class="card feature" id="rv32i-core" data-cat="rtl">
       <div class="split">
         <div>
           <div class="kicker"><b>RTL · SystemVerilog</b><span>Nov 2026</span></div>
           <h3>RV32I processor, single-cycle and five-stage pipeline</h3>
-          <p>Both cores share one decoder, ALU, register file and memory wrapper. The pipeline runs with forwarding on or off, stalls one cycle on load-use and flushes on taken branches. Every retired instruction is compared with an independent Python model of the ISA.</p>
+          <p>Both cores share one decoder, ALU, register file and memory wrapper. The pipeline runs with forwarding on or off, stalls one cycle on load-use and flushes on taken branches. I checked each retirement and stop against a Python ISA model, then verified boot checksums in post-route XSIM.</p>
           <div class="tags"><span>SystemVerilog</span><span>RISC-V</span><span>Icarus Verilog</span><span>Python</span></div>
         </div>
         <div class="metrics" style="margin-top:0">
           <div><b data-count="149">149</b><span>simulations across 3 core configurations</span></div>
-          <div><b>13/13</b><span>injected RTL bugs caught by the regression</span></div>
-          <div><b><span data-count="26.6" data-dec="1">26.6</span>%</b><span>fewer cycles with forwarding on a compiled C workload</span></div>
-          <div><b>16</b><span>entry trace buffer that freezes on a stall or redirect</span></div>
+          <div><b>13/13</b><span>injected RTL faults caught in mutation tests</span></div>
+          <div><b><span data-count="29.3" data-dec="1">29.3</span>%</b><span>fewer cycles with forwarding on a compiled C workload</span></div>
+          <div><b>25 ns</b><span>timing target met on two Artix-7 designs in Vivado</span></div>
         </div>
       </div>
       <div class="pipe" data-pipeline style="margin-top:26px" aria-label="Interactive five-stage pipeline diagram"></div>
@@ -174,11 +188,11 @@
     </article>
 
     <!-- Net Ghost -->
-    <article class="card" data-cat="fw">
-      <div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
-      <h3>Net Ghost: handheld network tester</h3>
-      <p>A handheld diagnostics and passive analysis tool on an ESP32-S3 with W5500 Ethernet and a round touchscreen. It grew out of the original SENTRY development board.</p>
-      <div class="thumb" data-zoom="img/netghost/web-gui.webp" data-caption="Net Ghost web interface served from the device"><img loading="lazy" src="img/netghost/web-gui.webp" width="1800" height="1278" alt="Net Ghost web interface"></div>
+    <article class="card feature" data-cat="fw">
+      <div class="split" style="align-items:center"><div><div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
+      <h3>Net Ghost handheld network tester</h3>
+      <p>A handheld diagnostics and passive analysis tool on an ESP32-S3 with W5500 Ethernet and a round touchscreen. I verified 189 packets in a five-second capture and fixed a stack overflow that could reset the device after a Bluetooth scan.</p>
+
       <div class="more" id="more-ng"><div><ul>
         <li>Wired tests: link, DHCP, gateway, DNS and internet, plus switch and port discovery over LLDP, LLDP-MED, CDP and FDP.</li>
         <li>Wi-Fi and BLE surveys, packet capture to PCAP and CSV for Wireshark, ping, traceroute, port checks and Wake-on-LAN.</li>
@@ -186,32 +200,7 @@
       </ul></div></div>
       <div class="tags"><span>ESP32-S3</span><span>ESP-IDF</span><span>LVGL</span><span>PCAP</span><span>BLE</span></div>
       <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/">Case study →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </article>
-
-    <!-- STM32 CAN -->
-    <article class="card" data-cat="fw">
-      <div class="kicker"><b>Firmware · RTOS</b><span>2026</span></div>
-      <h3>STM32 real-time CAN motor control</h3>
-      <p>Two STM32G474 boards send speed and direction commands to each other over CAN. I tested the command timeout on hardware to confirm the motor stops when messages stop arriving.</p>
-      <div class="can" data-can>
-        <svg viewBox="0 0 400 96" aria-hidden="true">
-          <rect class="box" x="2" y="24" width="72" height="48" rx="7" fill="#0d1112" stroke="#ffffff26"/><text x="38" y="52" text-anchor="middle" fill="#dfe3e0" font-size="11" font-family="JetBrains Mono, monospace">STM32 A</text>
-          <rect x="236" y="24" width="72" height="48" rx="7" fill="#0d1112" stroke="#ffffff26"/><text x="272" y="52" text-anchor="middle" fill="#dfe3e0" font-size="11" font-family="JetBrains Mono, monospace">STM32 B</text>
-          <path d="M74 42h162M74 54h162" stroke="#ffffff22"/>
-          <g id="frames" data-frames><rect class="fr" x="74" y="44" width="16" height="8" rx="2" fill="#ff763b"/><rect class="fr" x="74" y="44" width="16" height="8" rx="2" fill="#ff763b"/><rect class="fr" x="74" y="44" width="16" height="8" rx="2" fill="#ff763b"/></g>
-          <path d="M308 48h30" stroke="#ffffff22"/>
-          <g transform="translate(366 48)"><circle r="26" fill="#0d1112" stroke="#ffffff30"/><g data-rotor><path d="M0-20V20M-20 0H20" stroke="#ff763b" stroke-width="3" stroke-linecap="round"/></g><circle r="4" fill="#ff763b"/></g>
-        </svg>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><span data-state>Commands arriving · motor running</span><button type="button" class="chip" style="cursor:pointer">Disconnect CAN</button></div>
-      </div>
-      <div class="more" id="more-can"><div><ul>
-        <li>Interrupt-driven CAN reception with FreeRTOS tasks and queues.</li>
-        <li>ADC input for the speed setpoint and PWM output to the motor driver.</li>
-        <li>Command timeout checked on the bench: frames stop, the motor stops.</li>
-      </ul></div></div>
-      <div class="tags"><span>STM32</span><span>FreeRTOS</span><span>CAN</span><span>ADC</span><span>PWM</span></div>
-      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-can"><span class="lbl">Details</span> <span class="arr">↓</span></button></div>
-    </article>
+    </div><div class="thumb" data-zoom="img/netghost/web-gui.webp" data-caption="Net Ghost web interface served from the device"><img loading="lazy" src="img/netghost/web-gui.webp" width="1800" height="1278" alt="Net Ghost web interface"></div></div></article>
 
     <!-- MSP430 -->
     <article class="card feature" data-cat="fw hw">
@@ -277,7 +266,7 @@
   <div class="section-head"><div><div class="eyebrow">Toolbox</div><h2 class="sec">Skills</h2></div><span class="section-index" aria-hidden="true">03 / SKILLS</span></div>
   <div class="skill-groups">
     <div class="skill-group"><h3>RTL and verification</h3><div class="chips"><span class="chip">SystemVerilog</span><span class="chip">VHDL</span><span class="chip">cocotb</span><span class="chip">SystemVerilog Assertions</span><span class="chip">SymbiYosys</span><span class="chip">Icarus Verilog</span><span class="chip">Verilator</span><span class="chip">Vivado</span><span class="chip">Functional coverage</span></div></div>
-    <div class="skill-group"><h3>Firmware</h3><div class="chips"><span class="chip">Embedded C</span><span class="chip">C++</span><span class="chip">FreeRTOS</span><span class="chip">ESP-IDF</span><span class="chip">LVGL</span><span class="chip">STM32CubeIDE</span><span class="chip">PlatformIO</span><span class="chip">Python</span></div></div>
+    <div class="skill-group"><h3>Firmware</h3><div class="chips"><span class="chip">Embedded C</span><span class="chip">C++</span><span class="chip">FreeRTOS</span><span class="chip">STM32</span><span class="chip">PWM</span><span class="chip">ESP-IDF</span><span class="chip">LVGL</span><span class="chip">STM32CubeIDE</span><span class="chip">PlatformIO</span><span class="chip">Python</span></div></div>
     <div class="skill-group"><h3>Hardware and lab</h3><div class="chips"><span class="chip">STM32</span><span class="chip">ESP32-S3</span><span class="chip">MSP430</span><span class="chip">PCB design</span><span class="chip">Board bring-up</span><span class="chip">Reflow soldering</span><span class="chip">Oscilloscope</span><span class="chip">Logic analyzer</span></div></div>
     <div class="skill-group"><h3>Interfaces and networking</h3><div class="chips"><span class="chip">I2C</span><span class="chip">SPI</span><span class="chip">UART</span><span class="chip">CAN</span><span class="chip">Ethernet</span><span class="chip">MQTT</span><span class="chip">LLDP / CDP</span><span class="chip">VLANs</span><span class="chip">Git</span><span class="chip">Linux</span></div></div>
   </div>
