@@ -328,7 +328,10 @@ footer{flex-direction:column;padding:26px 22px}
 .pipe{padding:12px}.pipe-grid td.c{width:28px;min-width:28px;font-size:8.5px}.pipe-grid td.asm{font-size:10px;padding-right:6px}.stages{gap:4px}
 .mutants .lbl{width:62px;font-size:10px}.mutants i{width:16px;height:16px;font-size:8px}.mutants .cells{gap:4px}
 }
-@media(max-width:520px){.nav ul li:nth-child(n+3){display:none}.brand{font-size:12px}.metrics{grid-template-columns:1fr 1fr}.ranger .read{grid-template-columns:1fr 1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.gallery{--cols:1!important}}
+@media(max-width:580px){.nav ul li:nth-child(n+3){display:none}.brand{font-size:12px}}
+@media(max-width:440px){.nav ul li:nth-child(n+2){display:none}}
+@media(max-width:360px){.nav .wrap{padding-inline:10px;gap:8px}.nav-actions{gap:5px}.brand{font-size:11px}}
+@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.ranger .read{grid-template-columns:1fr 1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.gallery{--cols:1!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 
 /* widgets */
