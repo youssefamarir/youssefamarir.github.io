@@ -208,7 +208,15 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 /* netghost thumb */
 .thumb{margin-top:20px;border-radius:9px;overflow:hidden;border:1px solid #ffffff14;aspect-ratio:16/8.5}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 6s ease-out}
-.card:hover .thumb img{transform:translateY(-12%) scale(1.02)}
+.card:hover .thumb img{transform:scale(1.02)}
+.field-link{color:var(--accent);text-underline-offset:4px;text-decoration:underline}
+.shot.product-photo{margin:0}
+.shot.home-photo{cursor:default;border:0}
+.shot.home-photo img{border-radius:10px}
+.home-photo figcaption{padding:0 2px 5px}
+#sentry .split,#msp430 .split{align-items:center}
+#sentry .home-photo{margin-top:0}
+#msp430 .home-photo img{height:clamp(160px,22vw,265px);object-fit:cover}
 
 /* can bus */
 .can{margin-top:20px;border:1px solid #ffffff10;border-radius:10px;background:#07090a;padding:14px 16px;font:11px var(--mono);color:var(--faint)}
@@ -246,12 +254,15 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 .contact .btns{justify-content:center;position:relative}
 
 /* lightbox */
-.lightbox{position:fixed;inset:0;z-index:200;background:#050607f2;display:grid;place-items:center;padding:4vh 4vw;opacity:0;pointer-events:none;transition:opacity .3s}
-.lightbox.open{opacity:1;pointer-events:auto}
-.lightbox img{max-width:100%;max-height:86vh;border-radius:8px;transform:scale(.96);transition:transform .4s var(--ease);background:#fff0}
-.lightbox.open img{transform:none}
-.lightbox p{font:12px var(--mono);color:var(--dim);margin-top:12px;text-align:center}
-.lightbox button{position:absolute;top:18px;right:22px;font:13px var(--mono);color:var(--dim);border:1px solid #ffffff25;border-radius:6px;padding:7px 12px}
+.lightbox{width:100%;height:100%;max-width:none;max-height:none;border:0;background:#050607f5;color:var(--text);padding:12px 4vw 18px}
+.lightbox::backdrop{background:#050607dd}
+.lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+body:has(.lightbox[open]){overflow:hidden}
+.lightbox header{display:flex;gap:10px;align-items:center;justify-content:center;font:13px var(--mono)}
+.lightbox figure{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:10px;min-width:0}
+.lightbox img{min-width:0;min-height:0;max-height:100%;max-width:100%;object-fit:contain;border-radius:8px}
+.lightbox figcaption{font:14px/1.4 var(--sans);color:var(--dim);text-align:center;max-width:760px}
+.lightbox button{font:14px var(--mono);color:var(--text);border:1px solid #ffffff45;border-radius:6px;min-width:44px;min-height:44px;padding:6px 12px}
 .lightbox button:hover{color:var(--accent);border-color:var(--accent)}
 [data-zoom]{cursor:zoom-in}
 
@@ -291,6 +302,8 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 .gallery .fig{margin:0}
 .gallery .fig img{aspect-ratio:var(--ar,4/3);object-fit:cover}
 .gallery .fig.contain img{object-fit:contain}
+.gallery.photo-set .fig img{object-fit:contain}
+.gallery.photo-set .fig strong{color:var(--text)}
 table.data{width:100%;border-collapse:collapse;margin-top:20px;font-size:14.5px;font-variant-numeric:tabular-nums}
 table.data th,table.data td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
 table.data th{font:500 11.5px var(--mono);color:var(--faint);letter-spacing:.6px;text-transform:uppercase}

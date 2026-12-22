@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=4">
+<link rel="stylesheet" href="../../assets/site.css?v=5">
 <link rel="canonical" href="https://youssefamarir.github.io/projects/stm32-can/">
 <link rel="stylesheet" href="bench.css">
 </head>
@@ -30,7 +30,7 @@
       <li><a href="../../#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a class="cta" href="../../Youssef_Amarir_Resume.pdf?v=20261222-can" target="_blank" rel="noopener">Resume ↓</a>
+      <a class="cta" href="../../Youssef_Amarir_Resume.pdf?v=20261222-ng2" target="_blank" rel="noopener">Resume ↓</a>
       <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
     </div>
   </div>
@@ -109,13 +109,23 @@
   </div>
   <div class="prose"><p>USB readings could queue up while the test tool waited for keyboard input. I changed it to discard pending samples and check fresh reports after a prompt. I also paused CAN with the output locked and verified the receiver stayed locked on recovery.</p></div>
   <div class="btns"><a class="btn primary" href="https://github.com/youssefamarir/stm32-can-motor-control/blob/main/BENCH.md">Bench guide ↗</a><a class="btn ghost" href="https://github.com/youssefamarir/stm32-can-motor-control/tree/main/media">All photos and videos ↗</a></div>
+</section>
+
+<section>
+  <h2>More from the bench</h2>
+  <div class="gallery photo-set" style="--cols:2;--ar:16/10">
+    <figure class="fig dark"><img src="../../projects/stm32-can/workspace.jpg" data-zoom="../../projects/stm32-can/workspace.jpg" width="1920" height="1080" loading="lazy" alt="STM32 breadboard, power supply and encoder on the workbench"><figcaption><strong>Bench layout.</strong> Two USB cables connect the boards to my PC. The bench supply powers the motor driver.</figcaption></figure>
+    <figure class="fig dark"><img src="../../projects/stm32-can/wiring.jpg" data-zoom="../../projects/stm32-can/wiring.jpg" width="1920" height="1080" loading="lazy" alt="Two STM32 boards connected through their CAN transceivers"><figcaption><strong>Wiring.</strong> Each board has its own CAN transceiver. The receiver controls both motors.</figcaption></figure>
+    <figure class="fig dark"><img src="../../projects/stm32-can/probe-setup.jpg" data-zoom="../../projects/stm32-can/probe-setup.jpg" width="1080" height="1920" loading="lazy" alt="Oscilloscope probe and jumper wires at the two development boards"><figcaption><strong>Probe setup.</strong> I checked the receiver’s PWM output separately before running the motors.</figcaption></figure>
+    <figure class="fig dark"><img src="../../projects/stm32-can/idle.jpg" data-zoom="../../projects/stm32-can/idle.jpg" width="1920" height="1080" loading="lazy" alt="Initial oscilloscope trace at 50 millivolts per division"><figcaption><strong>First trace.</strong> At 50 mV per division I could see noise. The triggered 1 V per division capture above shows the PWM cycles.</figcaption></figure>
+  </div>
   <div class="next-proj"><a href="../rv32i/">← Previous<b>RV32I processor</b></a><a href="../sentry/" style="text-align:right">Next →<b>SENTRY</b></a></div>
 </section>
 <footer>
   <span>© <span id="yr"></span> Youssef Amarir</span>
   <span>Orlando, FL · <a href="mailto:youssefamarir@gmail.com">youssefamarir@gmail.com</a></span>
 </footer>
-<script src="../../assets/main.js?v=3"></script>
+<script src="../../assets/main.js?v=4"></script>
 <script src="sweep.js"></script>
 </body>
 </html>

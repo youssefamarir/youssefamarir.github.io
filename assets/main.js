@@ -590,30 +590,51 @@
     upd();
   }
 
-  // Lightbox
-  const zoomables = document.querySelectorAll('[data-zoom]');
+  // Native modal keeps keyboard focus inside the viewer and restores it on close.
+  const zoomables = Array.from(document.querySelectorAll('[data-zoom]'));
   if (zoomables.length) {
-    const lb = document.createElement('div');
-    lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Image viewer');
-    lb.innerHTML = '<button type="button">Close ✕</button><figure><img alt=""><p></p></figure>';
+    const lb = document.createElement('dialog');
+    lb.className = 'lightbox';
+    lb.setAttribute('aria-label', 'Project photos');
+    lb.innerHTML = '<header><button type="button" aria-label="Previous image">←</button><span aria-live="polite"></span><button type="button" aria-label="Next image">→</button><button type="button" autofocus>Close ✕</button></header><figure><img alt=""><figcaption></figcaption></figure>';
     document.body.appendChild(lb);
-    const img = lb.querySelector('img'), cap = lb.querySelector('p'), close = lb.querySelector('button');
-    let opener = null;
-    const hide = () => { lb.classList.remove('open'); if (opener) opener.focus(); };
+    const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+    const position = lb.querySelector('span');
+    const [prev, next, close] = lb.querySelectorAll('button');
+    let items = [], index = 0;
+    function show(n) {
+      index = (n + items.length) % items.length;
+      const el = items[index], original = el.matches('img') ? el : el.querySelector('img');
+      img.alt = original.alt;
+      img.src = el.dataset.zoom || original.src;
+      const caption = el.closest('figure')?.querySelector('figcaption');
+      cap.textContent = el.dataset.caption || caption?.textContent || img.alt;
+      position.textContent = (index + 1) + ' / ' + items.length;
+      prev.hidden = next.hidden = items.length === 1;
+    }
     zoomables.forEach(el => {
-      el.setAttribute('tabindex', el.tabIndex >= 0 ? el.tabIndex : 0);
+      const original = el.matches('img') ? el : el.querySelector('img');
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Enlarge image. ' + original.alt);
+      el.setAttribute('aria-haspopup', 'dialog');
       const open = e => {
-        e.preventDefault(); opener = el;
-        const src = el.dataset.zoom || el.getAttribute('src') || el.querySelector('img').getAttribute('src');
-        const alt = el.getAttribute('alt') || (el.querySelector('img') || {}).alt || '';
-        img.src = src; img.alt = alt; cap.textContent = el.dataset.caption || alt;
-        lb.classList.add('open'); close.focus();
+        e.preventDefault();
+        items = zoomables.filter(item => !item.closest('[hidden]'));
+        show(items.indexOf(el));
+        lb.showModal();
       };
       el.addEventListener('click', open);
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(e); });
     });
-    lb.addEventListener('click', e => { if (e.target !== img) hide(); });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) hide(); });
+    close.addEventListener('click', () => lb.close());
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
   }
 
   // PCB pan / zoom viewer

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=4">
+<link rel="stylesheet" href="../../assets/site.css?v=5">
 <style>
 .ng-intro{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);align-items:center;gap:clamp(26px,5vw,74px)}
 .ng-intro .lead + .lead{margin-top:16px}
@@ -40,14 +40,14 @@
       <li><a href="../../#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a class="cta" href="../../Youssef_Amarir_Resume.pdf?v=20261222-can" target="_blank" rel="noopener">Resume ↓</a>
+      <a class="cta" href="../../Youssef_Amarir_Resume.pdf?v=20261222-ng2" target="_blank" rel="noopener">Resume ↓</a>
       <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
     </div>
   </div>
 </nav>
 
 <header class="pj-hero">
-  <a class="crumb" href="../../#projects">← All projects</a>
+  <a class="crumb" href="../../#net-ghost">← All projects</a>
   <div class="ng-intro">
     <div>
       <div class="eyebrow">Embedded systems · Field support</div>
@@ -98,6 +98,8 @@
   <div class="gallery" style="--cols:2;--ar:4/5">
     <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/signal.webp" data-zoom="../../img/netghost/signal.webp" alt="The signal graph shows −44 dBm and an average of −42 dBm"><figcaption><strong>Signal history.</strong> I watch for a sustained drop as I walk toward the spot where the connection cuts out.</figcaption></figure>
     <figure class="fig dark"><img loading="lazy" width="1080" height="1350" src="../../img/netghost/scan.webp" data-zoom="../../img/netghost/scan.webp" alt="Net Ghost shows channels and signal levels with network names covered"><figcaption><strong>Nearby networks.</strong> The scan found nine networks. Shared channels are a clue, but this count alone can’t establish congestion.</figcaption></figure>
+    <figure class="fig dark"><img src="../../img/netghost/wifi.jpg" data-zoom="../../img/netghost/wifi.jpg" width="1080" height="1350" loading="lazy" alt="Net Ghost Wi-Fi gauge showing −43 dBm with network identifiers covered"><figcaption><strong>Signal at a glance.</strong> The gauge read −43 dBm during this spot check.</figcaption></figure>
+    <figure class="fig dark"><img src="../../img/netghost/wifi-link.jpg" data-zoom="../../img/netghost/wifi-link.jpg" width="1080" height="1350" loading="lazy" alt="Wi-Fi link details showing channel 1, 20 MHz width and zero drops"><figcaption><strong>Link details.</strong> The screen shows channel 1, a 20 MHz channel width and zero drops in 1 minute and 49 seconds.</figcaption></figure>
   </div>
 </section>
 <section>
@@ -114,7 +116,20 @@
     <p>I wrote the firmware in C using ESP-IDF 5.5. An ESP32-S3 runs the round LVGL touchscreen and the local dashboard. The W5500 handles 10/100 Ethernet. The hardware grew out of my <a href="../sentry/">SENTRY environmental monitor</a>.</p>
     <p>I use the screen for quick checks and the dashboard when I want a larger view. It also supports Bluetooth surveys and packet capture for troubleshooting on an authorized network.</p>
   </div>
-  <figure class="fig dark"><img loading="lazy" src="../../img/netghost/web-gui.webp" data-zoom="../../img/netghost/web-gui.webp" width="1800" height="1278" alt="Net Ghost local dashboard showing port, diagnostic tools and device pages"><figcaption>The local dashboard before connecting an Ethernet cable.</figcaption></figure>
+  <div class="gallery photo-set" style="--cols:2;--ar:4/5">
+    <figure class="fig dark"><img src="../../img/netghost/bench.jpg" data-zoom="../../img/netghost/bench.jpg" width="1080" height="1350" loading="lazy" alt="Desk view of the enclosed tester and illuminated Ethernet connector"><figcaption>The Ethernet connector sits above the round display so I can read the screen with a cable attached.</figcaption></figure>
+    <figure class="fig dark"><img src="../../img/netghost/handheld.jpg" data-zoom="../../img/netghost/handheld.jpg" width="1080" height="1350" loading="lazy" alt="Net Ghost in one hand with its touchscreen home page visible"><figcaption>I can hold the tester in one hand and swipe between the wired and wireless checks.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Using the local dashboard</h2>
+  <div class="gallery photo-set" style="--cols:3;--ar:820/1760">
+    <figure class="fig dark"><img src="../../img/netghost/port.webp" data-zoom="../../img/netghost/port.webp" width="820" height="1760" loading="lazy" alt="Port screen with no Ethernet link and an AutoTest button"><figcaption><strong>Port.</strong> Before plugging in, the dashboard shows no link. From here I can run AutoTest.</figcaption></figure>
+    <figure class="fig dark"><img src="../../img/netghost/tools.webp" data-zoom="../../img/netghost/tools.webp" width="820" height="1760" loading="lazy" alt="Diagnostic tools with the ping test selected"><figcaption><strong>Tools.</strong> I can check response time and loss, then test DNS separately.</figcaption></figure>
+    <figure class="fig dark"><img src="../../img/netghost/device.webp" data-zoom="../../img/netghost/device.webp" width="820" height="1760" loading="lazy" alt="Device status screen with uptime, memory and firmware fields"><figcaption><strong>Device.</strong> I can check the firmware version, memory and last restart when troubleshooting the tester.</figcaption></figure>
+  </div>
+  <p class="cap"><a href="../../img/netghost/web-gui.webp">Open the three dashboard screens side by side ↗</a></p>
 </section>
 
 <section>
@@ -131,7 +146,7 @@
   <span>© <span id="yr"></span> Youssef Amarir</span>
   <span>Orlando, FL · <a href="mailto:youssefamarir@gmail.com">youssefamarir@gmail.com</a></span>
 </footer>
-<script src="../../assets/main.js?v=3"></script>
+<script src="../../assets/main.js?v=4"></script>
 
 </body>
 </html>

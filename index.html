@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
 <canvas id="circuit-background" aria-hidden="true"></canvas>
@@ -32,7 +32,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a class="cta" href="Youssef_Amarir_Resume.pdf?v=20261222-can" target="_blank" rel="noopener">Resume ↓</a>
+      <a class="cta" href="Youssef_Amarir_Resume.pdf?v=20261222-ng2" target="_blank" rel="noopener">Resume ↓</a>
       <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
     </div>
   </div>
@@ -42,10 +42,10 @@
   <div class="hero-copy">
     <div class="tag"><span class="dot"></span>Open to FPGA, design verification and embedded roles · will relocate</div>
     <h1><span class="intro">UCF · M.S. Computer Engineering, VLSI track</span>I build<br><span class="rot" data-words='["FPGA designs","RISC-V cores","firmware in C","my own PCBs","testbenches"]'>FPGA designs</span><span class="caret" aria-hidden="true"></span></h1>
-    <p class="lead">I’m Youssef Amarir, a computer engineer in Orlando. I <b>write and verify RTL</b> in SystemVerilog, <b>write C firmware</b> for microcontrollers, and <b>design and bring up my own boards</b>.</p>
+    <p class="lead">I’m Youssef Amarir, a computer engineer in Orlando. I <b>design and verify RTL</b> in SystemVerilog and <b>write embedded C</b>. I also build tools I use in field support, including a <a class="field-link" href="projects/net-ghost/">handheld network tester</a>.</p>
     <div class="btns">
       <a class="btn primary" href="#projects">View my work</a>
-      <a class="btn ghost" href="Youssef_Amarir_Resume.pdf?v=20261222-can" target="_blank" rel="noopener">Resume</a>
+      <a class="btn ghost" href="Youssef_Amarir_Resume.pdf?v=20261222-ng2" target="_blank" rel="noopener">Resume</a>
       <a class="btn ghost" href="https://github.com/youssefamarir" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -105,6 +105,20 @@
       <p class="cap">Try it: turn forwarding off and replay. The rules match my core: without forwarding, decode waits until the producer reaches writeback; with it, only a load-use costs a stall. A taken branch resolves in EX and flushes two instructions.</p>
       <div class="card-links"><a href="projects/rv32i/">Case study →</a><a href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
+
+    <!-- Net Ghost -->
+    <article class="card feature" id="net-ghost" data-cat="fw hw">
+      <div class="split" style="align-items:center"><div><div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
+      <h3>Net Ghost handheld network tester</h3>
+      <p>I built Net Ghost for my field support work. At a wall jack, I can check the Ethernet link and see whether the switch reports PoE. The switch name, port ID and advertised VLAN have helped me flag misconfigured ports for the network engineer.</p>
+      <div class="more" id="more-ng"><div><ul>
+        <li>AutoTest checks address assignment, gateway response, DNS and internet access separately.</li>
+        <li>A 2.4 GHz signal graph lets me compare Wi-Fi strength where users report problems.</li>
+        <li>I fixed a stack overflow that could reboot the tester after a Bluetooth scan and verified the fix on the hardware.</li>
+      </ul></div></div>
+      <div class="tags"><span>ESP32-S3</span><span>Embedded C</span><span>W5500</span><span>LVGL</span><span>LLDP</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/#demo">Photos and field demo →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div><div class="shot product-photo" data-zoom="img/netghost/cover.webp" data-caption="Net Ghost on the bench"><img loading="lazy" style="object-position:center" src="img/netghost/cover.webp" width="1080" height="936" alt="Net Ghost handheld network tester on the bench with its Ethernet link light on"></div></div></article>
 
     <!-- Secure Gate -->
     <article class="card" data-cat="rtl">
@@ -167,42 +181,13 @@
           <div class="card-links"><a href="projects/sentry/">Case study →</a><a href="https://github.com/youssefamarir/sentry" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
         <div>
-          <svg class="flow-svg" viewBox="0 0 520 250" role="img" aria-label="Data flow: sensors to ESP32-S3 node, LLDP and CDP from the switch, MQTT to a Raspberry Pi hub with SQLite and dashboards">
-            <rect class="box" x="6" y="20" width="118" height="54" rx="8"/><text x="65" y="44" text-anchor="middle">BME688</text><text x="65" y="61" text-anchor="middle" class="s">I2C · temp, RH, gas</text>
-            <rect class="box" x="6" y="98" width="118" height="54" rx="8"/><text x="65" y="122" text-anchor="middle">MQ-2</text><text x="65" y="139" text-anchor="middle" class="s">ADC · smoke</text>
-            <rect class="box hot" x="186" y="52" width="140" height="70" rx="9"/><text x="256" y="80" text-anchor="middle">ESP32-S3 node</text><text x="256" y="98" text-anchor="middle" class="s">W5500 + Wi-Fi · LVGL</text>
-            <rect class="box" x="186" y="176" width="140" height="54" rx="8"/><text x="256" y="200" text-anchor="middle">Switch</text><text x="256" y="217" text-anchor="middle" class="s">LLDP / CDP / FDP</text>
-            <rect class="box" x="388" y="20" width="126" height="54" rx="8"/><text x="451" y="44" text-anchor="middle">Pi hub</text><text x="451" y="61" text-anchor="middle" class="s">Mosquitto · SQLite</text>
-            <rect class="box" x="388" y="110" width="126" height="54" rx="8"/><text x="451" y="134" text-anchor="middle">Dashboards</text><text x="451" y="151" text-anchor="middle" class="s">PyQt5 · Flask</text>
-            <path class="wire" d="M124 47h30c16 0 16 28 32 28M124 125h30c16 0 16-28 32-28M256 176v-54M326 72h30c16 0 16-25 32-25M451 74v36"/>
-            <path class="dash" d="M124 47h30c16 0 16 28 32 28M124 125h30c16 0 16-28 32-28"/>
-            <path class="dash b" d="M256 176v-54"/>
-            <path class="dash g" d="M326 72h30c16 0 16-25 32-25M451 74v36"/>
-            <text x="248" y="168" class="s" text-anchor="end">switch name, port, VLAN</text>
-            <text x="336" y="98" class="s">MQTT</text>
-          </svg>
-          <figure class="shot" data-zoom="img/sentry/dashboard.webp" data-caption="SENTRY web dashboard served by the node. Sample data."><img loading="lazy" src="img/sentry/dashboard.webp" width="2220" height="910" alt="SENTRY web dashboard with temperature, humidity, air quality, smoke, pressure and Wi-Fi cards"></figure>
-          <p class="cap">Node web dashboard · sample data · click to enlarge</p>
+          <figure class="shot home-photo"><img src="img/sentry/hub-and-node.png" data-zoom="img/sentry/hub-and-node.png" width="1033" height="781" loading="lazy" alt="SENTRY hub and sensor node beside a digital meter"><figcaption>The hub, node and reference meter agreed at 80.2 °F and 54% relative humidity during this bench check.</figcaption></figure>
         </div>
       </div>
     </article>
 
-    <!-- Net Ghost -->
-    <article class="card feature" data-cat="fw">
-      <div class="split" style="align-items:center"><div><div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
-      <h3>Net Ghost handheld network tester</h3>
-      <p>I built Net Ghost for my field support work. At a wall jack, I can check the Ethernet link and see whether the switch reports PoE. The switch name, port ID and advertised VLAN have helped me flag misconfigured ports for the network engineer.</p>
-      <div class="more" id="more-ng"><div><ul>
-        <li>AutoTest checks address assignment, gateway response, DNS and internet access separately.</li>
-        <li>A 2.4 GHz signal graph lets me compare Wi-Fi strength where users report problems.</li>
-        <li>I fixed a stack overflow that could reboot the tester after a Bluetooth scan and verified the fix on the hardware.</li>
-      </ul></div></div>
-      <div class="tags"><span>ESP32-S3</span><span>Embedded C</span><span>W5500</span><span>LVGL</span><span>LLDP</span></div>
-      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/#demo">Field demo →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </div><div class="thumb" style="aspect-ratio:1.28" data-zoom="img/netghost/cover.webp" data-caption="Net Ghost on the bench"><img loading="lazy" style="object-position:center" src="img/netghost/cover.webp" width="1080" height="936" alt="Net Ghost handheld network tester on the bench with its Ethernet link light on"></div></div></article>
-
     <!-- MSP430 -->
-    <article class="card feature" data-cat="fw hw">
+    <article class="card feature" id="msp430" data-cat="fw hw">
       <div class="split">
         <div>
           <div class="kicker"><b>Firmware · power · PCB</b><span>Aug – Dec 2025</span></div>
@@ -217,6 +202,7 @@
           <div class="tags"><span>MSP430</span><span>Embedded C</span><span>Fusion 360</span><span>Reflow</span><span>Oscilloscope</span></div>
           <div class="card-links"><a href="projects/msp430/">Case study →</a><a href="https://github.com/youssefamarir/msp430-range-finder" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
+        <div>
         <div class="ranger" data-ranger>
           <svg viewBox="0 0 500 120" aria-hidden="true">
             <rect x="8" y="34" width="52" height="52" rx="6" fill="#10305a" stroke="#4a7bb8"/>
@@ -235,6 +221,8 @@
             <div><small>DISPLAYED</small><b data-o="mm">0</b></div>
           </div>
           <p class="cap">Drag the slider to move the target. The reading steps in 1.7 mm increments, the same math as my firmware (speed of sound 343 m/s).</p>
+        </div>
+          <figure class="shot home-photo"><img src="img/msp430/breadboard-prototype.webp" data-zoom="img/msp430/breadboard-prototype.webp" width="1076" height="741" loading="lazy" alt="Ultrasonic range finder with its LCD and LaunchPad on a breadboard"><figcaption>I tested the timing and LCD on a breadboard before assembling the final board.</figcaption></figure>
         </div>
       </div>
     </article>
@@ -267,7 +255,7 @@
     <div class="skill-group"><h3>RTL and verification</h3><div class="chips"><span class="chip">SystemVerilog</span><span class="chip">VHDL</span><span class="chip">cocotb</span><span class="chip">SystemVerilog Assertions</span><span class="chip">SymbiYosys</span><span class="chip">Icarus Verilog</span><span class="chip">Verilator</span><span class="chip">Vivado</span><span class="chip">Functional coverage</span></div></div>
     <div class="skill-group"><h3>Firmware</h3><div class="chips"><span class="chip">Embedded C</span><span class="chip">C++</span><span class="chip">FreeRTOS</span><span class="chip">STM32</span><span class="chip">PWM</span><span class="chip">ESP-IDF</span><span class="chip">LVGL</span><span class="chip">STM32CubeIDE</span><span class="chip">PlatformIO</span><span class="chip">Python</span></div></div>
     <div class="skill-group"><h3>Hardware and lab</h3><div class="chips"><span class="chip">STM32</span><span class="chip">ESP32-S3</span><span class="chip">MSP430</span><span class="chip">PCB design</span><span class="chip">Board bring-up</span><span class="chip">Reflow soldering</span><span class="chip">Oscilloscope</span><span class="chip">Logic analyzer</span></div></div>
-    <div class="skill-group"><h3>Interfaces and networking</h3><div class="chips"><span class="chip">I2C</span><span class="chip">SPI</span><span class="chip">UART</span><span class="chip">CAN</span><span class="chip">Ethernet</span><span class="chip">MQTT</span><span class="chip">LLDP / CDP</span><span class="chip">VLANs</span><span class="chip">Git</span><span class="chip">Linux</span></div></div>
+    <div class="skill-group"><h3>Interfaces and networking</h3><div class="chips"><span class="chip">I2C</span><span class="chip">SPI</span><span class="chip">UART</span><span class="chip">CAN</span><span class="chip">Ethernet</span><span class="chip">Wi-Fi</span><span class="chip">DHCP / DNS</span><span class="chip">MQTT</span><span class="chip">LLDP / CDP</span><span class="chip">VLANs</span><span class="chip">Git</span><span class="chip">Linux</span></div></div>
   </div>
 </section>
 
@@ -289,7 +277,7 @@
   <span>Orlando, FL · <a href="mailto:youssefamarir@gmail.com">youssefamarir@gmail.com</a></span>
 </footer>
 
-<script src="assets/main.js?v=3"></script>
+<script src="assets/main.js?v=4"></script>
 <script src="assets/pipeline.js?v=3"></script>
 </body>
 </html>
