@@ -32,7 +32,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a class="cta" href="Youssef_Amarir_Resume.pdf?v=54cdbfb841" target="_blank" rel="noopener">Resume ↓</a>
+      <a class="cta" href="Youssef_Amarir_Resume.pdf?v=148cc55f1b" target="_blank" rel="noopener">Resume ↓</a>
       <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg></button>
     </div>
   </div>
@@ -45,7 +45,7 @@
     <p class="lead">I’m Youssef Amarir, a computer engineer in Orlando. I <b>design and verify RTL</b> in SystemVerilog and <b>write embedded C</b>. I also build tools I use in field support, including a <a class="field-link" href="projects/net-ghost/">handheld network tester</a>.</p>
     <div class="btns">
       <a class="btn primary" href="#projects">View my work</a>
-      <a class="btn ghost" href="Youssef_Amarir_Resume.pdf?v=54cdbfb841" target="_blank" rel="noopener">Resume</a>
+      <a class="btn ghost" href="Youssef_Amarir_Resume.pdf?v=148cc55f1b" target="_blank" rel="noopener">Resume</a>
       <a class="btn ghost" href="https://github.com/youssefamarir" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -55,9 +55,9 @@
 
 <div class="stats" aria-label="Highlights">
   <div class="stat"><div class="num" data-count="38385">38,385</div><p>retirement and stop events checked against my Python ISA model</p></div>
+  <div class="stat"><div class="num" data-count="307200">307,200</div><p>pixels checked against a reference model in one simulated VGA frame</p></div>
   <div class="stat"><div class="num"><span data-count="20">20</span><small>/20</small></div><p>hidden hardware trojans and faults found by my testbench</p></div>
   <div class="stat"><div class="num" data-count="97">97</div><p>components on the SENTRY main board I laid out</p></div>
-  <div class="stat"><div class="num"><span data-count="1.7" data-dec="1">1.7</span><small>mm</small></div><p>resolution of my MSP430 ultrasonic range finder</p></div>
 </div>
 
 <section id="projects">
@@ -70,20 +70,6 @@
   </div>
 
   <div class="projects-grid">
-
-    <!-- STM32 CAN -->
-    <article class="card feature" id="stm32-can" data-cat="fw hw">
-      <div class="split" style="align-items:center">
-        <div>
-          <div class="kicker"><b>Embedded C · FreeRTOS</b><span>Dec 2026</span></div>
-          <h3>One knob, two motors and a CAN bus</h3>
-          <p>I linked two STM32F446RE boards over 500 kbit/s CAN. One reads a rotary encoder. The other drives two DC motors together. I measured 20 kHz PWM on the scope and checked all 78 active samples from a speed sweep against the knob commands.</p>
-          <div class="tags"><span>STM32</span><span>CAN</span><span>FreeRTOS</span><span>PWM</span></div>
-          <div class="card-links"><a href="projects/stm32-can/">Demo and test results →</a><a href="https://github.com/youssefamarir/stm32-can-motor-control" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-        <video controls playsinline preload="none" width="1280" height="720" poster="projects/stm32-can/poster.jpg" style="display:block;width:100%;height:auto;border-radius:9px" aria-label="24-second STM32 motor demonstration with the motor sound changing as I turn the encoder" src="projects/stm32-can/demo.mp4"></video>
-      </div>
-    </article>
 
     <!-- RV32I -->
     <article class="card feature" id="rv32i-core" data-cat="rtl">
@@ -106,46 +92,31 @@
       <div class="card-links"><a href="projects/rv32i/">Case study →</a><a href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
-    <!-- Net Ghost -->
-    <article class="card feature" id="net-ghost" data-cat="fw hw">
-      <div class="split" style="align-items:center"><div><div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
-      <h3>Net Ghost handheld network tester</h3>
-      <p>I built Net Ghost for my field support work. At a wall jack, I can check the Ethernet link and see whether the switch reports PoE. The switch name, port ID and advertised VLAN have helped me flag misconfigured ports for the network engineer.</p>
-      <div class="more" id="more-ng"><div><ul>
-        <li>AutoTest checks address assignment, gateway response, DNS and internet access separately.</li>
-        <li>A 2.4 GHz signal graph lets me compare Wi-Fi strength where users report problems.</li>
-        <li>I fixed a stack overflow that could reboot the tester after a Bluetooth scan and verified the fix on the hardware.</li>
-      </ul></div></div>
-      <div class="tags"><span>ESP32-S3</span><span>Embedded C</span><span>W5500</span><span>LVGL</span><span>LLDP</span></div>
-      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/#demo">Photos and field demo →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </div><div class="shot product-photo" data-zoom="img/netghost/cover.webp" data-caption="Net Ghost on the bench"><img loading="lazy" style="object-position:center" src="img/netghost/cover.webp" width="1080" height="936" alt="Net Ghost handheld network tester on the bench with its Ethernet link light on"></div></div></article>
+    <article class="card feature" id="fractal" data-cat="rtl">
+      <div class="split" style="align-items:center">
+        <div>
+          <div class="kicker"><b>FPGA design · Artix-7</b><span>2026</span></div>
+          <h3>FPGA Fractal Renderer</h3>
+          <p>I built a Mandelbrot renderer in SystemVerilog. Its eight engines initially stalled together, averaging just 0.98 iterations per clock. Giving each engine its own input buffer raised simulated throughput to 7.95–7.97 iterations per clock.</p>
+          <p>My testbench checked all 307,200 pixels of a simulated VGA frame against a reference model.</p>
+          <div class="tags"><span>SystemVerilog</span><span>Fixed-point arithmetic</span><span>VGA</span><span>Vivado</span></div>
+          <div class="card-links"><a href="https://github.com/youssefamarir/fractal-fpga" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/youssefamarir/fractal-fpga/blob/main/tb/tb_system.sv" target="_blank" rel="noopener">Testbench ↗</a></div>
+        </div>
+        <button type="button" class="shot" style="padding:0;width:100%" data-zoom="fractal-showcase.png" data-caption="Mandelbrot zoom sequence · simulation"><img src="fractal-showcase.png" style="display:block;width:100%;height:auto" alt="Enlarge the simulated Mandelbrot zoom sequence"></button>
+      </div>
+    </article>
 
-    <!-- Secure Gate -->
-    <article class="card" data-cat="rtl">
-      <div class="kicker"><b>Verification · capstone</b><span>Fall 2026</span></div>
-      <h3>Secure Gate: hardware trojan detection</h3>
-      <p>A layered cocotb testbench for a secure access-gate block, plus SystemVerilog assertions proved with SymbiYosys. It found every hidden mutant on both Icarus Verilog and Verilator.</p>
+    <article class="card feature" id="verification" data-cat="rtl">
+      <div class="kicker"><b>Access controller · ALU · FIFO</b><span>Fall 2026</span></div>
+      <h3>RTL Verification</h3>
+      <p>I built self-checking cocotb testbenches for an access controller, an 8-bit ALU and a synchronous FIFO. The controller tests caught all 20 hidden faults in both Icarus Verilog and Verilator. The ALU and FIFO tests each caught all 8 released faults.</p>
+      <div class="split" style="align-items:center">
       <div class="mutants" data-mutants aria-label="All 20 hidden mutants detected">
         <div class="row"><span class="lbl">Standard</span><span class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="row"><span class="lbl">Hard</span><span class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="row"><span class="lbl">Very hard</span><span class="cells"><i></i><i></i><i></i><i></i></span></div>
         <div class="sum">Hidden mutants detected: <b><span data-caught>0</span> / 20</b> · released: <b>7 / 7</b></div>
       </div>
-      <div class="more" id="more-gate"><div><ul>
-        <li>Testbench layers: stimulus, driver, coverage model and scoreboard.</li>
-        <li>Proved the clean design with SymbiYosys using base case and induction.</li>
-        <li>Designed my own backdoor and used the formal counterexample trace to expose it.</li>
-        <li>Wrote the verification plan, coverage closure analysis and sign-off report.</li>
-      </ul></div></div>
-      <div class="tags"><span>cocotb</span><span>SVA</span><span>SymbiYosys</span><span>Verilator</span></div>
-      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-gate"><span class="lbl">Details</span> <span class="arr">↓</span></button></div>
-    </article>
-
-    <!-- ALU / FIFO -->
-    <article class="card" data-cat="rtl">
-      <div class="kicker"><b>Verification</b><span>Fall 2026</span></div>
-      <h3>ALU and FIFO verification</h3>
-      <p>Verification plans and self-checking cocotb testbenches against golden models for an 8-bit ALU and an 8-deep synchronous FIFO. Both caught 8 of 8 released mutants.</p>
       <svg class="flow-svg" viewBox="0 0 420 120" aria-hidden="true" style="margin-top:22px">
         <rect class="box" x="4" y="40" width="88" height="40" rx="7"/><text x="48" y="64" text-anchor="middle">stimulus</text>
         <rect class="box hot" x="166" y="40" width="88" height="40" rx="7"/><text x="210" y="64" text-anchor="middle">DUT</text>
@@ -155,13 +126,18 @@
         <path class="wire" d="M92 60h74M254 60h74M92 60c30 0 40-43 74-43M254 17c40 0 40 43 74 43M210 80v8"/>
         <path class="dash" d="M92 60h74M254 60h74"/><path class="dash g" d="M92 60c30 0 40-43 74-43M254 17c40 0 40 43 74 43"/>
       </svg>
-      <div class="more" id="more-alu"><div><ul>
+      </div>
+      <div class="more" id="more-gate"><div><ul>
+        <li>Testbench layers: stimulus, driver, coverage model and scoreboard.</li>
+        <li>Proved the clean design with SymbiYosys using base case and induction.</li>
+        <li>Designed my own backdoor and used the formal counterexample trace to expose it.</li>
+        <li>Wrote the verification plan, coverage closure analysis and sign-off report.</li>
         <li>Plans covered features, coverpoints, crosses and a test matrix.</li>
         <li>FIFO: driver, monitor and scoreboard with 1,000 cycles of seeded random traffic, plus full, empty, pointer wrap and reset corner cases.</li>
         <li>ALU: an equal-operand sweep caught a carry bug that only showed up under specific inputs, which I confirmed in the waveforms.</li>
       </ul></div></div>
-      <div class="tags"><span>cocotb</span><span>Python</span><span>SystemVerilog</span><span>Coverage</span></div>
-      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-alu"><span class="lbl">Details</span> <span class="arr">↓</span></button></div>
+      <div class="tags"><span>cocotb</span><span>SVA</span><span>SymbiYosys</span><span>Verilator</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-gate"><span class="lbl">Details</span> <span class="arr">↓</span></button></div>
     </article>
 
     <!-- SENTRY -->
@@ -186,46 +162,33 @@
       </div>
     </article>
 
-    <!-- MSP430 -->
-    <article class="card feature" id="msp430" data-cat="fw hw">
-      <div class="split">
+    <!-- STM32 CAN -->
+    <article class="card feature" id="stm32-can" data-cat="fw hw">
+      <div class="split" style="align-items:center">
         <div>
-          <div class="kicker"><b>Firmware · power · PCB</b><span>Aug – Dec 2025</span></div>
-          <h3>MSP430 ultrasonic range finder and boost converter boards</h3>
-          <p>A battery-powered range finder on an MSP430G2553. It times HC-SR04 echoes in 10 µs ticks and shows the distance in mm and inches on an I2C LCD. I picked the regulators, designed 3.3 V and 5 V boost converter boards, reflowed them and tested them under load.</p>
-          <div class="metrics">
-            <div><b>1.7 mm</b><span>per 10 µs timer tick</span></div>
-            <div><b>41 / 46 °C</b><span>junction temperature by hand calc at 150 mA</span></div>
-            <div><b>168 / 146 mV</b><span>ripple on the 3.3 V / 5 V prototypes</span></div>
-            <div><b>4</b><span>firmware bring-up stages</span></div>
-          </div>
-          <div class="tags"><span>MSP430</span><span>Embedded C</span><span>Fusion 360</span><span>Reflow</span><span>Oscilloscope</span></div>
-          <div class="card-links"><a href="projects/msp430/">Case study →</a><a href="https://github.com/youssefamarir/msp430-range-finder" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="kicker"><b>Embedded C · FreeRTOS</b><span>Dec 2026</span></div>
+          <h3>One knob, two motors and a CAN bus</h3>
+          <p>I linked two STM32F446RE boards over 500 kbit/s CAN. One reads a rotary encoder. The other drives two DC motors together. I measured 20 kHz PWM on the scope and checked all 78 active samples from a speed sweep against the knob commands.</p>
+          <div class="tags"><span>STM32</span><span>CAN</span><span>FreeRTOS</span><span>PWM</span></div>
+          <div class="card-links"><a href="projects/stm32-can/">Demo and test results →</a><a href="https://github.com/youssefamarir/stm32-can-motor-control" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
-        <div>
-        <div class="ranger" data-ranger>
-          <svg viewBox="0 0 500 120" aria-hidden="true">
-            <rect x="8" y="34" width="52" height="52" rx="6" fill="#10305a" stroke="#4a7bb8"/>
-            <circle cx="34" cy="48" r="9" fill="#0b0f14" stroke="#9aa"/><circle cx="34" cy="72" r="9" fill="#0b0f14" stroke="#9aa"/>
-            <g transform="translate(60 60)"><path class="wv" data-wave d="M0-14a20 20 0 010 28"/><path class="wv" data-wave d="M0-14a20 20 0 010 28"/><path class="wv" data-wave d="M0-14a20 20 0 010 28"/></g>
-            <rect data-wall x="300" y="18" width="10" height="84" rx="2" fill="#5b6461"/>
-            <text x="10" y="114" fill="#7a837f" font-size="10" font-family="JetBrains Mono, monospace">echo</text>
-            <rect data-pulse x="46" y="106" width="100" height="8" rx="1" fill="#ff763b"/>
-          </svg>
-          <div class="lcd" aria-live="polite">Junior Design</div>
-          <label class="sr" for="dist">Distance to target</label>
-          <input id="dist" type="range" min="20" max="4000" step="1" value="744">
-          <div class="read">
-            <div><small>ECHO</small><b data-o="us">0</b></div>
-            <div><small>10 µs TICKS</small><b data-o="ticks">0</b></div>
-            <div><small>DISPLAYED</small><b data-o="mm">0</b></div>
-          </div>
-          <p class="cap">Drag the slider to move the target. The reading steps in 1.7 mm increments, the same math as my firmware (speed of sound 343 m/s).</p>
-        </div>
-          <figure class="shot home-photo"><img src="img/msp430/breadboard-prototype.webp" data-zoom="img/msp430/breadboard-prototype.webp" width="1076" height="741" loading="lazy" alt="Ultrasonic range finder with its LCD and LaunchPad on a breadboard"><figcaption>I tested the timing and LCD on a breadboard before assembling the final board.</figcaption></figure>
-        </div>
+        <video controls playsinline preload="none" width="1280" height="720" poster="projects/stm32-can/poster.jpg" style="display:block;width:100%;height:auto;border-radius:9px" aria-label="24-second STM32 motor demonstration with the motor sound changing as I turn the encoder" src="projects/stm32-can/demo.mp4"></video>
       </div>
     </article>
+
+    <!-- Net Ghost -->
+    <article class="card feature" id="net-ghost" data-cat="fw hw">
+      <div class="split" style="align-items:center"><div><div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
+      <h3>Net Ghost handheld network tester</h3>
+      <p>I built Net Ghost for my field support work. At a wall jack, I can check the Ethernet link and see whether the switch reports PoE. The switch name, port ID and advertised VLAN have helped me flag misconfigured ports for the network engineer.</p>
+      <div class="more" id="more-ng"><div><ul>
+        <li>AutoTest checks address assignment, gateway response, DNS and internet access separately.</li>
+        <li>A 2.4 GHz signal graph lets me compare Wi-Fi strength where users report problems.</li>
+        <li>I fixed a stack overflow that could reboot the tester after a Bluetooth scan and verified the fix on the hardware.</li>
+      </ul></div></div>
+      <div class="tags"><span>ESP32-S3</span><span>Embedded C</span><span>W5500</span><span>LVGL</span><span>LLDP</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/#demo">Photos and field demo →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div><div class="shot product-photo" data-zoom="img/netghost/cover.webp" data-caption="Net Ghost on the bench"><img loading="lazy" style="object-position:center" src="img/netghost/cover.webp" width="1080" height="936" alt="Net Ghost handheld network tester on the bench with its Ethernet link light on"></div></div></article>
 
   </div>
 </section>
@@ -255,7 +218,7 @@
   <div class="skill-groups">
     <div class="skill-group"><h3>RTL and verification</h3><div class="chips"><span class="chip">SystemVerilog</span><span class="chip">VHDL</span><span class="chip">cocotb</span><span class="chip">SystemVerilog Assertions</span><span class="chip">SymbiYosys</span><span class="chip">Icarus Verilog</span><span class="chip">Verilator</span><span class="chip">Vivado</span><span class="chip">Functional coverage</span></div></div>
     <div class="skill-group"><h3>Firmware</h3><div class="chips"><span class="chip">Embedded C</span><span class="chip">C++</span><span class="chip">FreeRTOS</span><span class="chip">STM32</span><span class="chip">PWM</span><span class="chip">ESP-IDF</span><span class="chip">LVGL</span><span class="chip">STM32CubeIDE</span><span class="chip">PlatformIO</span><span class="chip">Python</span></div></div>
-    <div class="skill-group"><h3>Hardware and lab</h3><div class="chips"><span class="chip">STM32</span><span class="chip">ESP32-S3</span><span class="chip">MSP430</span><span class="chip">PCB design</span><span class="chip">Board bring-up</span><span class="chip">Reflow soldering</span><span class="chip">Oscilloscope</span><span class="chip">Logic analyzer</span></div></div>
+    <div class="skill-group"><h3>Hardware and lab</h3><div class="chips"><span class="chip">STM32</span><span class="chip">ESP32-S3</span><span class="chip">PCB design</span><span class="chip">Board bring-up</span><span class="chip">Reflow soldering</span><span class="chip">Oscilloscope</span><span class="chip">Logic analyzer</span></div></div>
     <div class="skill-group"><h3>Interfaces and networking</h3><div class="chips"><span class="chip">I2C</span><span class="chip">SPI</span><span class="chip">UART</span><span class="chip">CAN</span><span class="chip">Ethernet</span><span class="chip">Wi-Fi</span><span class="chip">DHCP / DNS</span><span class="chip">MQTT</span><span class="chip">LLDP / CDP</span><span class="chip">VLANs</span><span class="chip">Git</span><span class="chip">Linux</span></div></div>
   </div>
 </section>
