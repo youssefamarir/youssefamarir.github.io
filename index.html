@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <canvas id="circuit-background" aria-hidden="true"></canvas>
@@ -70,26 +70,104 @@
   </div>
 
   <div class="projects-grid">
-
-    <!-- RV32I -->
     <article class="card feature" id="rv32i-core" data-cat="rtl">
-      <div class="split">
+      <div class="split align-media">
         <div>
           <div class="kicker"><b>RTL · SystemVerilog</b><span>Nov 2026</span></div>
-          <h3>RV32I processor, single-cycle and five-stage pipeline</h3>
-          <p>Both cores share one decoder, ALU, register file and memory wrapper. The pipeline runs with forwarding on or off, stalls one cycle on load-use and flushes on taken branches. I checked each retirement and stop against a Python ISA model, then verified boot checksums in post-route XSIM.</p>
+          <h3>RV32I processor</h3>
+          <p>I built single-cycle and five-stage RISC-V cores that share a decoder, ALU, register file and memory wrapper. The pipeline runs with forwarding on or off, stalls one cycle on load-use and flushes on taken branches. I checked each retirement and stop against a Python ISA model, then verified boot checksums in post-route XSIM.</p>
           <div class="tags"><span>SystemVerilog</span><span>RISC-V</span><span>Icarus Verilog</span><span>Python</span></div>
+          <div class="card-links"><a href="projects/rv32i/">Case study →</a><a href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
-        <div class="metrics" style="margin-top:0">
+        <figure class="shot home-photo">
+          <img src="img/rv32i/trace-lab.png" data-zoom="img/rv32i/trace-lab.png" width="1100" height="750" loading="lazy" alt="RV32I trace viewer showing all five pipeline stages in cycle 6">
+          <figcaption>Cycle 6 of the load-use test. The next instruction needs the value being loaded, so fetch and decode pause for one cycle.</figcaption>
+        </figure>
+      </div>
+        <div class="metrics core-stats">
           <div><b data-count="149">149</b><span>simulations across 3 core configurations</span></div>
           <div><b>13/13</b><span>injected RTL faults caught in mutation tests</span></div>
           <div><b><span data-count="29.3" data-dec="1">29.3</span>%</b><span>fewer cycles with forwarding on a compiled C workload</span></div>
           <div><b>25 ns</b><span>timing target met on two Artix-7 designs in Vivado</span></div>
         </div>
-      </div>
       <div class="pipe" data-pipeline style="margin-top:26px" aria-label="Interactive five-stage pipeline diagram"></div>
       <p class="cap">Try it: turn forwarding off and replay. The rules match my core: without forwarding, decode waits until the producer reaches writeback; with it, only a load-use costs a stall. A taken branch resolves in EX and flushes two instructions.</p>
-      <div class="card-links"><a href="projects/rv32i/">Case study →</a><a href="https://github.com/youssefamarir/rv32i-core" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
+    <article class="card feature" id="sentry" data-cat="fw hw">
+      <div class="split">
+        <div>
+          <div class="kicker"><b>Firmware · PCB · Python</b><span>Jan 2026 – present</span></div>
+          <h3>SENTRY environmental monitor</h3>
+          <p>SENTRY watches the temperature and air in a network closet and reports which switch port it’s plugged into. If a room starts heating up, you can see how fast and trace the node back to its switch. I designed the hardware and wrote all of the firmware and hub software.</p>
+          <div class="metrics">
+            <div><b>3 s</b><span>MQTT telemetry with a retained Last Will</span></div>
+            <div><b>30 days</b><span>of history in flash with trend warnings</span></div>
+            <div><b>16</b><span>LVGL touchscreen pages</span></div>
+            <div><b>160 × 136</b><span>mm two-layer main board, 97 parts</span></div>
+          </div>
+          <div class="tags"><span>ESP32-S3</span><span>ESP-IDF</span><span>C</span><span>LVGL</span><span>MQTT</span><span>Fusion Electronics</span><span>Flask</span></div>
+          <div class="card-links"><a href="projects/sentry/">Case study →</a><a href="https://github.com/youssefamarir/sentry" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <div>
+          <figure class="shot home-photo"><img src="img/sentry/hub-and-node.png" data-zoom="img/sentry/hub-and-node.png" width="1033" height="781" loading="lazy" alt="SENTRY hub and sensor node beside a digital meter"><figcaption>The hub, node and reference meter agreed at 80.2 °F and 54% relative humidity during this bench check.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="card feature" id="net-ghost" data-cat="fw hw">
+      <div class="split" style="align-items:center"><div><div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
+      <h3>Net Ghost handheld network tester</h3>
+      <p>I built Net Ghost for my field support work. At a wall jack, I can check the Ethernet link and see whether the switch reports PoE. The switch name, port ID and advertised VLAN have helped me flag misconfigured ports for the network engineer.</p>
+      <div class="more" id="more-ng"><div><ul>
+        <li>AutoTest checks address assignment, gateway response, DNS and internet access separately.</li>
+        <li>A 2.4 GHz signal graph lets me compare Wi-Fi strength where users report problems.</li>
+        <li>I fixed a stack overflow that could reboot the tester after a Bluetooth scan and verified the fix on the hardware.</li>
+      </ul></div></div>
+      <div class="tags"><span>ESP32-S3</span><span>Embedded C</span><span>W5500</span><span>LVGL</span><span>LLDP</span></div>
+      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/#demo">Photos and field demo →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div><div class="shot product-photo" data-zoom="img/netghost/cover.webp" data-caption="Net Ghost on the bench"><img loading="lazy" style="object-position:center" src="img/netghost/cover.webp" width="1080" height="936" alt="Net Ghost handheld network tester on the bench with its Ethernet link light on"></div></div></article>
+
+    <article class="card feature" id="msp430" data-cat="fw hw">
+      <div class="split">
+        <div>
+          <div class="kicker"><b>Embedded C · PCB design</b><span>Aug – Dec 2025</span></div>
+          <h3>MSP430 ultrasonic range finder</h3>
+          <p>I built a handheld range finder powered by two AA batteries. An MSP430 times the ultrasonic echo and converts the round trip into millimeters and inches for the LCD.</p>
+          <p>I designed and assembled the main board and two boost converters, then checked the 3.3 V and 5 V supplies under load.</p>
+          <div class="tags"><span>MSP430G2553</span><span>Embedded C</span><span>I2C</span><span>Fusion 360</span></div>
+          <div class="card-links"><a href="projects/msp430/">Case study →</a><a href="https://github.com/youssefamarir/msp430-range-finder" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <div class="range-photos">
+          <figure class="shot home-photo">
+            <img src="img/msp430/range-finder-working-2.webp" width="687" height="999" loading="lazy" data-zoom="img/msp430/range-finder-working-2.webp" alt="MSP430 device with the ultrasonic sensor above an LCD reading 744 mm">
+            <figcaption>744 mm · 29.3 in</figcaption>
+          </figure>
+          <figure class="shot home-photo">
+            <img src="img/msp430/range-finder-working.webp" width="531" height="708" loading="lazy" data-zoom="img/msp430/range-finder-working.webp" alt="Range finder displaying 176 mm with the target closer to the sensor">
+            <figcaption>176 mm · 6.9 in</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="card feature" id="stm32-can" data-cat="fw hw">
+      <div class="split" style="align-items:center">
+        <div>
+          <div class="kicker"><b>Embedded C · FreeRTOS</b><span>Dec 2026</span></div>
+          <h3>STM32 CAN motor controller</h3>
+          <p>I linked two STM32F446RE boards over 500 kbit/s CAN. One reads a rotary encoder. The other drives two DC motors together. I measured 20 kHz PWM on the scope and checked all 78 active samples from a speed sweep against the knob commands.</p>
+          <div class="tags"><span>STM32</span><span>CAN</span><span>FreeRTOS</span><span>PWM</span></div>
+          <div class="card-links"><a href="projects/stm32-can/">Demo and test results →</a><a href="https://github.com/youssefamarir/stm32-can-motor-control" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <div class="controller-media">
+          <video controls playsinline preload="none" width="1280" height="720" poster="projects/stm32-can/poster.jpg" style="display:block;width:100%;height:auto;border-radius:9px" aria-label="24-second STM32 motor demonstration with the motor sound changing as I turn the encoder" src="projects/stm32-can/demo.mp4"></video>
+          <div class="bench-pair">
+            <button type="button" data-zoom="projects/stm32-can/overview.jpg" data-caption="Two Nucleo boards and the motor driver on the bench."><img src="projects/stm32-can/overview.jpg" width="1920" height="1080" alt="STM32 motor controller bench setup" loading="lazy"><span>Bench setup</span></button>
+            <button type="button" data-zoom="projects/stm32-can/pwm.jpg" data-caption="A 50 µs period on the oscilloscope confirms the 20 kHz PWM signal."><img src="projects/stm32-can/pwm.jpg" width="1920" height="1080" alt="Oscilloscope capture of 20 kHz PWM" loading="lazy"><span>20 kHz PWM</span></button>
+          </div>
+        </div>
+      </div>
     </article>
 
     <article class="card feature" id="fractal" data-cat="rtl">
@@ -100,15 +178,19 @@
           <p>I built a Mandelbrot renderer in SystemVerilog. Its eight engines initially stalled together, averaging just 0.98 iterations per clock. Giving each engine its own input buffer raised simulated throughput to 7.95–7.97 iterations per clock.</p>
           <p>My testbench checked all 307,200 pixels of a simulated VGA frame against a reference model.</p>
           <div class="tags"><span>SystemVerilog</span><span>Fixed-point arithmetic</span><span>VGA</span><span>Vivado</span></div>
-          <div class="card-links"><a href="https://github.com/youssefamarir/fractal-fpga" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/youssefamarir/fractal-fpga/blob/main/tb/tb_system.sv" target="_blank" rel="noopener">Testbench ↗</a></div>
+          <div class="card-links"><a href="projects/fractal/">Case study →</a><a href="https://github.com/youssefamarir/fractal-fpga" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/youssefamarir/fractal-fpga/blob/main/tb/tb_system.sv" target="_blank" rel="noopener">Testbench ↗</a></div>
         </div>
-        <button type="button" class="shot" style="padding:0;width:100%" data-zoom="fractal-showcase.png" data-caption="Mandelbrot zoom sequence · simulation"><img src="fractal-showcase.png" style="display:block;width:100%;height:auto" alt="Enlarge the simulated Mandelbrot zoom sequence"></button>
+        <button type="button" class="shot" style="padding:0;width:100%" data-zoom="fractal-showcase.png" data-caption="Mandelbrot zoom sequence · simulation"><img src="fractal-showcase.png" width="1968" height="996" loading="lazy" alt="Six frames of the Mandelbrot zoom from my SystemVerilog simulation"></button>
       </div>
     </article>
+  </div>
 
-    <article class="card feature" id="verification" data-cat="rtl">
+</section>
+
+<section aria-label="Additional coursework" class="coursework">
+    <aside class="card" id="verification" aria-labelledby="verification-title">
       <div class="kicker"><b>Access controller · ALU · FIFO</b><span>Fall 2026</span></div>
-      <h3>RTL Verification</h3>
+      <h3 id="verification-title">RTL verification coursework</h3>
       <p>I built self-checking cocotb testbenches for an access controller, an 8-bit ALU and a synchronous FIFO. The controller tests caught all 20 hidden faults in both Icarus Verilog and Verilator. The ALU and FIFO tests each caught all 8 released faults.</p>
       <div class="split" style="align-items:center">
       <div class="mutants" data-mutants aria-label="All 20 hidden mutants detected">
@@ -138,59 +220,7 @@
       </ul></div></div>
       <div class="tags"><span>cocotb</span><span>SVA</span><span>SymbiYosys</span><span>Verilator</span></div>
       <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-gate"><span class="lbl">Details</span> <span class="arr">↓</span></button></div>
-    </article>
-
-    <!-- SENTRY -->
-    <article class="card feature" id="sentry" data-cat="fw hw">
-      <div class="split">
-        <div>
-          <div class="kicker"><b>Firmware · PCB · Python</b><span>Jan 2026 – present</span></div>
-          <h3>SENTRY: Communications Closet Environmental Monitor</h3>
-          <p>SENTRY watches the temperature and air in a network closet and reports which switch port it’s plugged into. If a room starts heating up, you can see how fast and trace the node back to its switch. I designed the hardware and wrote all of the firmware and hub software.</p>
-          <div class="metrics">
-            <div><b>3 s</b><span>MQTT telemetry with a retained Last Will</span></div>
-            <div><b>30 days</b><span>of history in flash with trend warnings</span></div>
-            <div><b>16</b><span>LVGL touchscreen pages</span></div>
-            <div><b>160 × 136</b><span>mm two-layer main board, 97 parts</span></div>
-          </div>
-          <div class="tags"><span>ESP32-S3</span><span>ESP-IDF</span><span>C</span><span>LVGL</span><span>MQTT</span><span>Fusion Electronics</span><span>Flask</span></div>
-          <div class="card-links"><a href="projects/sentry/">Case study →</a><a href="https://github.com/youssefamarir/sentry" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-        <div>
-          <figure class="shot home-photo"><img src="img/sentry/hub-and-node.png" data-zoom="img/sentry/hub-and-node.png" width="1033" height="781" loading="lazy" alt="SENTRY hub and sensor node beside a digital meter"><figcaption>The hub, node and reference meter agreed at 80.2 °F and 54% relative humidity during this bench check.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- STM32 CAN -->
-    <article class="card feature" id="stm32-can" data-cat="fw hw">
-      <div class="split" style="align-items:center">
-        <div>
-          <div class="kicker"><b>Embedded C · FreeRTOS</b><span>Dec 2026</span></div>
-          <h3>One knob, two motors and a CAN bus</h3>
-          <p>I linked two STM32F446RE boards over 500 kbit/s CAN. One reads a rotary encoder. The other drives two DC motors together. I measured 20 kHz PWM on the scope and checked all 78 active samples from a speed sweep against the knob commands.</p>
-          <div class="tags"><span>STM32</span><span>CAN</span><span>FreeRTOS</span><span>PWM</span></div>
-          <div class="card-links"><a href="projects/stm32-can/">Demo and test results →</a><a href="https://github.com/youssefamarir/stm32-can-motor-control" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-        <video controls playsinline preload="none" width="1280" height="720" poster="projects/stm32-can/poster.jpg" style="display:block;width:100%;height:auto;border-radius:9px" aria-label="24-second STM32 motor demonstration with the motor sound changing as I turn the encoder" src="projects/stm32-can/demo.mp4"></video>
-      </div>
-    </article>
-
-    <!-- Net Ghost -->
-    <article class="card feature" id="net-ghost" data-cat="fw hw">
-      <div class="split" style="align-items:center"><div><div class="kicker"><b>Firmware · networking</b><span>2026</span></div>
-      <h3>Net Ghost handheld network tester</h3>
-      <p>I built Net Ghost for my field support work. At a wall jack, I can check the Ethernet link and see whether the switch reports PoE. The switch name, port ID and advertised VLAN have helped me flag misconfigured ports for the network engineer.</p>
-      <div class="more" id="more-ng"><div><ul>
-        <li>AutoTest checks address assignment, gateway response, DNS and internet access separately.</li>
-        <li>A 2.4 GHz signal graph lets me compare Wi-Fi strength where users report problems.</li>
-        <li>I fixed a stack overflow that could reboot the tester after a Bluetooth scan and verified the fix on the hardware.</li>
-      </ul></div></div>
-      <div class="tags"><span>ESP32-S3</span><span>Embedded C</span><span>W5500</span><span>LVGL</span><span>LLDP</span></div>
-      <div class="card-links"><button type="button" data-more aria-expanded="false" aria-controls="more-ng"><span class="lbl">Details</span> <span class="arr">↓</span></button><a href="projects/net-ghost/#demo">Photos and field demo →</a><a href="https://github.com/youssefamarir/net-ghost" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </div><div class="shot product-photo" data-zoom="img/netghost/cover.webp" data-caption="Net Ghost on the bench"><img loading="lazy" style="object-position:center" src="img/netghost/cover.webp" width="1080" height="936" alt="Net Ghost handheld network tester on the bench with its Ethernet link light on"></div></div></article>
-
-  </div>
+    </aside>
 </section>
 
 <section id="experience">
